@@ -163,7 +163,7 @@ See [package verification](VERIFICATION.md) for the checks performed on this upd
 
 ## Skills added on 8 December 2026
 
-The repository now contains **76 skill entries**. This update adds 44 skills from the consolidated skills library that are cleared for public release.
+The repository now contains **75 skill entries**. This update adds 43 skills from the consolidated skills library that are cleared for public release.
 
 | Skill | Use |
 |---|---|
@@ -205,7 +205,6 @@ The repository now contains **76 skill entries**. This update adds 44 skills fro
 | [ntop-topology-optimization](../../.agents/skills/ntop-topology-optimization/SKILL.md) | Set up and run density-based structural topology optimization in nTop, preserve connection material, inspect convergence, smooth and extract the... |
 | [ntop-view-api](../../.agents/skills/ntop-view-api/SKILL.md) | Set nTop's viewport camera and save screenshots from the Python console through the `view` object (`get_camera`, `set_camera`, `screenshot`,... |
 | [ntop-view-state](../../.agents/skills/ntop-view-state/SKILL.md) | Set an nTop notebook's camera, per-body visibility/colour/transparency/display style and section membership by patching the saved .ntop file... |
-| [onshape-bulkhead-modeling](../../.agents/skills/onshape-bulkhead-modeling/SKILL.md) | Build and revise Onshape aircraft bulkheads with flush plain ribs, protected access openings, continuous collars, rounded junctions, and explicit... |
 | [pitch-deck-theme](../../.agents/skills/pitch-deck-theme/SKILL.md) | Pitch deck theme in nTop's 2025+ brand |
 | [pr-review](../../.agents/skills/pr-review/SKILL.md) | Review a pull request, branch, or working diff and post the findings as a GitHub review |
 | [screenshot-gif](../../.agents/skills/screenshot-gif/SKILL.md) | Migrated source command `screenshot-gif` |
