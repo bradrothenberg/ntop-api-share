@@ -1,0 +1,4 @@
+interface:
+  display_name: "Concorde Scan Fitting"
+  short_description: "Match aircraft scans with smooth nTop geometry"
+  default_prompt: "Use $concorde-scan-fit to align this aircraft scan and fit a smooth parametric model while preserving aerodynamic intent."

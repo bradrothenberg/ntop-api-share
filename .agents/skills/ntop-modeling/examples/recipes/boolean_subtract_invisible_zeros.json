@@ -1,0 +1,408 @@
+{
+  "body": [
+    {
+      "contents": {
+        "func": "cylinder<point,point,real>",
+        "id": "inst108",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.01
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          }
+        ],
+        "name": "Cylinder_1",
+        "type": "cylinder"
+      },
+      "id": "inst114",
+      "name": "Target",
+      "type": "cylinder",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "cylinder<point,point,real>",
+        "id": "inst104",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.01
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.005
+            }
+          }
+        ],
+        "name": "Cylinder_0",
+        "type": "cylinder"
+      },
+      "id": "inst115",
+      "name": "Tool BAD",
+      "type": "cylinder",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "cylinder<point,point,real>",
+        "id": "inst125",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": -0.01
+              }
+            ]
+          },
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.02
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.005
+            }
+          }
+        ],
+        "name": "Cylinder_2",
+        "type": "cylinder"
+      },
+      "id": "inst126",
+      "name": "Tool BETTER",
+      "type": "cylinder",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "circle<point,real,vector>[5.20.0]",
+        "id": "inst147",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.005
+            }
+          },
+          {
+            "type": "vector",
+            "value": {
+              "units": {},
+              "value": [
+                {
+                  "isFinite": true,
+                  "val": 0.0
+                },
+                {
+                  "isFinite": true,
+                  "val": 0.0
+                },
+                {
+                  "isFinite": true,
+                  "val": 1.0
+                }
+              ]
+            }
+          }
+        ],
+        "name": "Profile_0",
+        "type": "new_profile"
+      },
+      "id": "inst149",
+      "name": "Tool BEST",
+      "type": "new_profile",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "boolean_subtract<blend_enum,real_field,implicit,list<implicit>>[5.44.0]",
+        "id": "inst113",
+        "inputs": [
+          {
+            "type": "blend_enum",
+            "value": {
+              "enum": 0
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.0
+            }
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst114"
+            }
+          },
+          {
+            "func": "core.list<implicit>",
+            "id": "inst112",
+            "inputs": [
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst115"
+                }
+              }
+            ],
+            "name": "Implicit Body List_0",
+            "type": "list<implicit>"
+          }
+        ],
+        "name": "Implicit Body_0",
+        "type": "implicit"
+      },
+      "id": "inst121",
+      "metadata": {
+        "description": "$markdown-enabled$This is the naive/CAD way of doing it. However, coincident faces on a boolean subtract cause invisible zero surfaces which produce unexpected offsets."
+      },
+      "name": "Result BAD",
+      "type": "implicit",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "boolean_subtract<blend_enum,real_field,implicit,list<implicit>>[5.44.0]",
+        "id": "inst132",
+        "inputs": [
+          {
+            "type": "blend_enum",
+            "value": {
+              "enum": 0
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.0
+            }
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst114"
+            }
+          },
+          {
+            "func": "core.list<implicit>",
+            "id": "inst131",
+            "inputs": [
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst126"
+                }
+              }
+            ],
+            "name": "Implicit Body List_1",
+            "type": "list<implicit>"
+          }
+        ],
+        "name": "Implicit Body_1",
+        "type": "implicit"
+      },
+      "id": "inst133",
+      "metadata": {
+        "description": "$markdown-enabled$This is a better way of doing it. The tool body extends sufficiently far beyond the faces such that the field is monotonically increaseing near the areas of interest."
+      },
+      "name": "Result BETTER",
+      "type": "implicit",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "boolean_subtract<blend_enum,real_field,implicit,list<implicit>>[5.44.0]",
+        "id": "inst137",
+        "inputs": [
+          {
+            "type": "blend_enum",
+            "value": {
+              "enum": 0
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.0
+            }
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst114"
+            }
+          },
+          {
+            "func": "core.list<implicit>",
+            "id": "inst136",
+            "inputs": [
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst149"
+                }
+              }
+            ],
+            "name": "Implicit Body List_2",
+            "type": "list<implicit>"
+          }
+        ],
+        "name": "Implicit Body_2",
+        "type": "implicit"
+      },
+      "id": "inst138",
+      "metadata": {
+        "description": "$markdown-enabled$This is the best way of doing it (infinite tool body). However, this is only valid if the tool body does not intersect any unintended parts of the geometry."
+      },
+      "name": "Result BEST",
+      "type": "implicit",
+      "variable": true
+    }
+  ],
+  "description": "$markdown-enabled$This example file demonstrates how to guard against \"Implicit surprises\", or \"invisible zeros\" when doing a boolean subtraction operation.",
+  "displayname": "boolean_subtract_invisible_zeros",
+  "inputs": [],
+  "name": "user_func_02396a9e_97eb_4f89_9f6a_5084f0140653",
+  "namespaces": [],
+  "version": [
+    1,
+    0,
+    0
+  ]
+}

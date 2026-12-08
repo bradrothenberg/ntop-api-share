@@ -1,0 +1,3 @@
+interface:
+  display_name: "nTop Topology Optimization"
+  short_description: "Optimize topology and preserve connection material"

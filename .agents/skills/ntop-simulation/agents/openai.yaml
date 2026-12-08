@@ -1,0 +1,3 @@
+interface:
+  display_name: "nTop Simulation"
+  short_description: "Set up and verify structural FE simulations"
