@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Fonts: Figtree and Fragment Mono (Google Fonts, OFL). Install them locally or add their stylesheet link. -->
+<style>
+  @font-face { font-family: 'Aeonik'; src: url('./fonts/aeonik-semibold.otf') format('opentype'); font-weight: 600; }
+  @font-face { font-family: 'Aeonik Fono'; src: url('./fonts/aeonikfono-regular.otf') format('opentype'); font-weight: 400; }
+  body { margin: 0; background: #0D0C0B; }
+  a { color: #16489D; } a:hover { color: #0D0C0B; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+  <section data-label="Display type" data-speaker-notes="Display face is Aeonik SemiBold; Figtree 600 is the webfont stand-in. De-emphasis is gray, emphasis is cobalt — never italics." style="position:relative;width:1920px;height:1080px;background:#F6F2EF;color:#0D0C0B;font-family:'Aeonik','Figtree','Helvetica Neue',Arial,sans-serif;overflow:hidden;box-sizing:border-box">
+    <div style="position:absolute;top:36px;left:33px;font-family:'Aeonik Fono','Fragment Mono',monospace;font-size:16px;letter-spacing:0.05em;text-transform:uppercase">TYPE / DISPLAY</div>
+    <div style="position:absolute;left:33px;right:33px;top:340px">
+      <div style="font-size:96px;font-weight:600;line-height:1.1;letter-spacing:-0.02em;color:#A7A6A5">The bottleneck is no longer the engineer…</div>
+      <div style="font-size:96px;font-weight:600;line-height:1.1;letter-spacing:-0.02em;color:#0D0C0B">It’s the time from <span style="color:#16489D">requirements to product.</span></div>
+      <div style="margin-top:56px;font-family:'Aeonik Fono','Fragment Mono',monospace;font-size:20px;letter-spacing:0.05em;text-transform:uppercase;color:#646261">AEONIK SEMIBOLD 600 · LH 90–110% · TRACK −2% · DE-EMPHASIS VIA GRAY OR BLUE, NEVER ITALIC</div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:78px;font-family:'Aeonik Fono','Fragment Mono',monospace;font-size:14px;letter-spacing:0.05em;text-transform:uppercase">
+      <img src="./assets/logo-mark-black.png" style="position:absolute;left:33px;bottom:21px;height:39px">
+      <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#646261">@NTOPOLOGY INC 2026. ALL RIGHTS RESERVED</div>
+      <div style="position:absolute;right:33px;bottom:30px">NTOP 2026</div>
+    </div>
+  </section>
+</x-import>
+</x-dc>
+</body>
+</html>

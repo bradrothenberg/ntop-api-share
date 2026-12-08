@@ -1,0 +1,4 @@
+interface:
+  display_name: "Onshape Bulkhead Modeling"
+  short_description: "Model flush, rounded bulkheads with explicit intent"
+  default_prompt: "Use $onshape-bulkhead-modeling to build and validate this bulkhead and its structural interfaces."

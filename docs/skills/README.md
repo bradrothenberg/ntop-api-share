@@ -161,3 +161,55 @@ Public adaptations resolve source contradictions and qualify historical claims. 
 Current API documentation targets build 42926; each older recorded result keeps its own build label.
 See [package verification](VERIFICATION.md) for the checks performed on this update.
 
+## Skills added on 8 December 2026
+
+The repository now contains **76 skill entries**. This update adds 44 skills from the consolidated skills library that are cleared for public release.
+
+| Skill | Use |
+|---|---|
+| [concorde-bodies-and-meshes](../../.agents/skills/concorde-bodies-and-meshes/SKILL.md) | How to export surface meshes from the Concorde implicit model: CFD bodies for Styx, render bodies with clean thin edges, the render nacelle, body... |
+| [concorde-design-study](../../.agents/skills/concorde-design-study/SKILL.md) | How the design study on the parametric Concorde model works (variants as table sets, 16 design variables, fast low-fidelity tools corrected with... |
+| [concorde-field-movie](../../.agents/skills/concorde-field-movie/SKILL.md) | How the field construction movie of the Concorde is built (1985 photograph, digital remake, field lines, guides, area chart, design variables,... |
+| [concorde-flight-sim](../../.agents/skills/concorde-flight-sim/SKILL.md) | How to run and verify the 6-DOF rigid-body flight simulation of the Concorde in the command-line engine of Unlinked (take-off, landing,... |
+| [concorde-fun3d-rans](../../.agents/skills/concorde-fun3d-rans/SKILL.md) | How to make a high-quality body-fitted mesh of the Concorde (surface remesh, domain, AFLR3 boundary-layer volume mesh) and run FUN3D Euler or RANS... |
+| [concorde-geometry-revision](../../.agents/skills/concorde-geometry-revision/SKILL.md) | How to make, record and check a new geometry revision of the Concorde model (v1 to v18 so far): table files for the ground shape and the 1 g... |
+| [concorde-implicit-model](../../.agents/skills/concorde-implicit-model/SKILL.md) | How the parametric Concorde model is built as nTop implicit fields in Python (wing as thickness over a B-spline camber surface, fuselage sections,... |
+| [concorde-native-notebook](../../.agents/skills/concorde-native-notebook/SKILL.md) | How the Python field graph of the Concorde model becomes a native nTop notebook (.ntop) of a revision, how the notebook is verified against the... |
+| [concorde-omniverse-video](../../.agents/skills/concorde-omniverse-video/SKILL.md) | How to set up and run Omniverse Kit headless for the Concorde renders and turn them into video (Kit Python environment, USD stage build, render.py... |
+| [concorde-openvsp-comparison](../../.agents/skills/concorde-openvsp-comparison/SKILL.md) | How the OpenVSP models of the Concorde are built (one from sections of the nTop model, one fitted to the scan with native parameters only), how... |
+| [concorde-paper-film-reports](../../.agents/skills/concorde-paper-film-reports/SKILL.md) | How the documents of the Concorde project are built and worded: the AIAA abstract, paper and data package, the validation film and the field... |
+| [concorde-remote-machines](../../.agents/skills/concorde-remote-machines/SKILL.md) | Rules and known traps for the machines of the Concorde project other than the workstation: the GCP VMs (CFD VM, render VM, Windows meshing VM),... |
+| [concorde-renders](../../.agents/skills/concorde-renders/SKILL.md) | How the Concorde beauty renders and flow renders are made with Omniverse Kit (scene preparation, render bodies, glazing, livery, exterior details,... |
+| [concorde-scan-fitting](../../.agents/skills/concorde-scan-fitting/SKILL.md) | How to fit a part of the parametric model to the lidar scan of G-BOAD and how to measure the distance of the scan to a model (nTop or OpenVSP),... |
+| [concorde-start-here](../../.agents/skills/concorde-start-here/SKILL.md) | Map of the Concorde project (parametric nTop implicit model fitted to the lidar scan of G-BOAD, CFD, renders, design study, AIAA paper) |
+| [concorde-styx-cfd](../../.agents/skills/concorde-styx-cfd/SKILL.md) | How to run and report Styx compressible CFD (styx_cs, a research solver) on a Concorde body: settings by Mach regime, reference values, local runs... |
+| [cranked-kite](../../.agents/skills/cranked-kite/SKILL.md) | Model a tailless cranked-kite flying-wing aircraft (a kite planform whose trailing edge cranks inboard, with a blended center body, top inlet and... |
+| [f1-car-modeling](../../.agents/skills/f1-car-modeling/SKILL.md) | Build and revise detailed F1-style cars in nTop, using measured reference geometry, native implicit construction, shape comparisons, and verified... |
+| [gb300](../../.agents/skills/gb300/SKILL.md) | Connect to and work on a shared NVIDIA GB300 workstation (ssh gb300, `<gb300-ip>`, Windows 11 ARM64, 72 cores, 495 GB RAM, 256 GB GB300 GPU) |
+| [mbd-drawings](../../.agents/skills/mbd-drawings/SKILL.md) | Make clean model-based-definition (MBD) drawing sheets from an implicit model - one SVG sheet per part with a true hidden-line section and end... |
+| [ntop-beta-feedback](../../.agents/skills/ntop-beta-feedback/SKILL.md) | Log beta feedback about nTop's Notebook API and its agent skills to a local markdown file, privately and with no sending |
+| [ntop-block-version-audit](../../.agents/skills/ntop-block-version-audit/SKILL.md) | Audit old .ntop notebooks for outdated block versions and update them through the nTop Python Console, marking every block that can't be updated... |
+| [ntop-cad-reconstruction](../../.agents/skills/ntop-cad-reconstruction/SKILL.md) | Reconstruct a STEP/CAD part as native, editable nTop geometry (analytic primitives and half-spaces composed with booleans) instead of a bare... |
+| [ntop-camera-paths](../../.agents/skills/ntop-camera-paths/SKILL.md) | Animate nTop's viewport camera from the Python console with ready-made moves - turntable orbit, fly along a curve in the notebook, and look at a... |
+| [ntop-capture-image](../../.agents/skills/ntop-capture-image/SKILL.md) | Workaround, superseded by `ntop-view-api`; prefer that skill for any camera or screenshot work |
+| [ntop-custom-blocks](../../.agents/skills/ntop-custom-blocks/SKILL.md) | Create, import, inspect and update nTop custom blocks through the Notebook API: mark a notebook's inputs and output, import it into another... |
+| [ntop-implicit-to-cad](../../.agents/skills/ntop-implicit-to-cad/SKILL.md) | Rebuild an nTop implicit model as a clean STEP solid (few feature-aligned faces, closed solids, names, layers) by writing the surfaces from the... |
+| [ntop-implicit-to-cad-live](../../.agents/skills/ntop-implicit-to-cad-live/SKILL.md) | Rebuild an nTop implicit body as a clean, closed STEP solid straight from the open notebook when no code version of the model exists |
+| [ntop-meshing](../../.agents/skills/ntop-meshing/SKILL.md) | Choose, size, check, and export surface meshes (triangle meshes) from nTop bodies through the Notebook API - Mesh from Implicit by AT / Body / DC,... |
+| [ntop-modeling](../../.agents/skills/ntop-modeling/SKILL.md) | Sequence and verify geometry built through the nTop Notebook API - build-loop workflow, boolean order, blend timing, overlap tolerances, geometry... |
+| [ntop-modeling-logic](../../.agents/skills/ntop-modeling-logic/SKILL.md) | How to do implicit (field-based) modeling in nTop when your instincts come from B-rep CAD |
+| [ntop-native-render](../../.agents/skills/ntop-native-render/SKILL.md) | Test saved nTop geometry rendering with native screenshot commands and scripted cameras |
+| [ntop-notebook-annotation](../../.agents/skills/ntop-notebook-annotation/SKILL.md) | Add block comments, floating comments and variable renames to a .ntop notebook through the Notebook API so it explains itself in-file |
+| [ntop-notebook-report](../../.agents/skills/ntop-notebook-report/SKILL.md) | Generate a custom block analysis report for a .ntop file through the Notebook API - summary counts, sections with block counts, custom blocks used... |
+| [ntop-simulation](../../.agents/skills/ntop-simulation/SKILL.md) | Set up, inspect, solve, and verify mesh-based linear-static structural simulations in nTop through the Notebook API, including supports, forces,... |
+| [ntop-topology-optimization](../../.agents/skills/ntop-topology-optimization/SKILL.md) | Set up and run density-based structural topology optimization in nTop, preserve connection material, inspect convergence, smooth and extract the... |
+| [ntop-view-api](../../.agents/skills/ntop-view-api/SKILL.md) | Set nTop's viewport camera and save screenshots from the Python console through the `view` object (`get_camera`, `set_camera`, `screenshot`,... |
+| [ntop-view-state](../../.agents/skills/ntop-view-state/SKILL.md) | Set an nTop notebook's camera, per-body visibility/colour/transparency/display style and section membership by patching the saved .ntop file... |
+| [onshape-bulkhead-modeling](../../.agents/skills/onshape-bulkhead-modeling/SKILL.md) | Build and revise Onshape aircraft bulkheads with flush plain ribs, protected access openings, continuous collars, rounded junctions, and explicit... |
+| [pitch-deck-theme](../../.agents/skills/pitch-deck-theme/SKILL.md) | Pitch deck theme in nTop's 2025+ brand |
+| [pr-review](../../.agents/skills/pr-review/SKILL.md) | Review a pull request, branch, or working diff and post the findings as a GitHub review |
+| [screenshot-gif](../../.agents/skills/screenshot-gif/SKILL.md) | Migrated source command `screenshot-gif` |
+| [socratic-tutor](../../.agents/skills/socratic-tutor/SKILL.md) | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diagnostic placement, a skill... |
+| [technical-product-film](../../.agents/skills/technical-product-film/SKILL.md) | Plan, build, review and revise a short product or engineering film as code, with frames rendered by scripts and assembled with FFmpeg |
+
+The Concorde skills describe a parametric nTop model of the aircraft fitted to a lidar scan, with CFD, renders and a design study. They name files in that project's own repository, which is not part of this checkout. Machine names, network addresses, cloud project and bucket names, and staff contacts in the infrastructure skills (gb300, concorde-remote-machines) are placeholders. The ntop-notebook-api skill gains four reference files and helper scripts that the new skills link to. Existing skills in this repository were not changed.

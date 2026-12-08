@@ -1,0 +1,27 @@
+:root {
+  /* Base palette — sampled from Brand Updates Aug 2025 deck (Figma export) */
+  --paper: #F6F2EF;        /* cream — default slide surface */
+  --paper-dim: #F0ECE9;    /* darker cream, subtle panels */
+  --ink: #0D0C0B;          /* near-black — text + dark slides */
+  --blue: #16489D;         /* brand cobalt — accent, data, blue slides */
+  --gray-text: #646261;    /* secondary body text on cream */
+  --gray-muted: #A7A6A5;   /* de-emphasized headline line */
+  --gray-mid: #908D8B;     /* hatch lines, minor strokes */
+  --gray-fill: #C8C4BF;    /* "legacy / post-CAD" data fill */
+  --gray-fill-lt: #E5E1DC; /* lighter neutral fill */
+
+  /* Semantic */
+  --surface: var(--paper);
+  --surface-dark: var(--ink);
+  --surface-blue: var(--blue);
+  --text-primary: var(--ink);
+  --text-secondary: var(--gray-text);
+  --text-deemph: var(--gray-muted);
+  --text-inverse: var(--paper);
+  --accent: var(--blue);
+  --hairline: rgba(13,12,11,0.55);
+  --hairline-soft: rgba(13,12,11,0.28);
+  --hairline-inverse: rgba(246,242,239,0.5);
+  --data-ntop: var(--blue);
+  --data-legacy: var(--gray-fill);
+}
