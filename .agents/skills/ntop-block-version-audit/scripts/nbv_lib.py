@@ -88,7 +88,7 @@ def plan_target(fid, reg, release, mode):
 
 
 # ---------------------------------------------------------------- recipe (read-only)
-# The live API cannot read enum inputs (Blend Type, ...) and does not say which property a wire
+# Before nTop 6.6 the live API cannot read enum inputs (Blend Type, ...), and it never says which property a wire
 # uses (Body.bounding box). An exported recipe has both, keyed by the same names the console
 # uses as block ids, with inputs in list_block_inputs() order. Read only; never imported.
 def recipe_index(path):
@@ -425,7 +425,7 @@ def swap_block(G, old_id, target_fid, change):
                 # number input on the new block: convert from the recipe's SI value and set it
                 num = recipe_number(info.get('recipe_value'))
                 ntype = next((i['type'] for i in new_decl if i['name'] == nname), None)
-                if num is not None and ntype == 'real':
+                if num is not None and ntype in ('real', 'real_field'):   # real_field: nTop 6.6+
                     try:
                         notebook.set_block_input(nid, nname, num[0], num[1])
                         out['notes'].append('set "%s" = %g %s from the original\'s stored value' % (nname, num[0], num[1]))

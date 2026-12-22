@@ -26,7 +26,7 @@ A `vector_field_2d` has `length`, `x`, `y` the same way, and property chains wor
 with the expression block** (see "The expression block" below: `x`, `y` and `z` as
 three expressions). For one coordinate alone, the `body` property of a
 `plane_from_normal` at the origin with normal +X is the field x (likewise y, z).
-`set_block_input()` refuses `real_field` inputs. Import a minimal recipe
+Otherwise, import a minimal recipe
 containing only `p` (`notebook.import_recipe(path)`; it lands as variable `p`), then
 build everything else live. Copy the `p` entry from the
 [`sdf_chain_link` recipe](../examples/recipes/sdf_chain_link.json) (a
@@ -62,7 +62,7 @@ variable before mixing it with lengths.
 
 `evaluate_imp_expression<text,real,dictionary<text,real_field>>[5.30.0]` builds a field
 from formula text live, with no recipe import. It's an alternative to importing `p`
-(below) when the math is compact. Inputs:
+(above) when the math is compact. Inputs:
 - **`Expression`:** text with the built-ins `x`, `y`, `z` and the dictionary's keys.
 - **`Dimensionality`:** the result's unit, set with units, for example
   `set_block_input(e, 'Dimensionality', 1.0, 'mm')`.
@@ -109,11 +109,10 @@ That reads as "wrong type", but the fix is the property, or wiring the field ope
 A `core.var<real_field>` with the real connected into its `Input` also works. If every
 operand is a plain real, use the `<real,real>` overload the error names.
 
-**Literal constants need the same treatment, even zero.** `set_block_input()` on a
-`real_field` input refuses with or without `units=` ("has type real_field, which
-carries no unit"). For `max(x, 0.0)`, add a `core.var<real>` named `Zero` at `0` mm
-and connect it. (In the GUI you can type `0` directly into the field input; the
-console can't.) See "A literal numeric value for a `real_field` input" in
+**Literal constants go straight in on 6.6+.** `set_block_input(m, 'Operand B', 0, 'mm')`
+sets a field operand to a constant, even with no field operand wired yet (6.6.1-rc).
+Pass `units=` for a length. Before 6.6 a `real_field` input refused any value, so for
+`max(x, 0.0)` you added a `core.var<real>` named `Zero` at `0` mm and connected it. See
 `ntop-notebook-api`'s [blocks and wiring](../../ntop-notebook-api/references/blocks-and-wiring.md).
 
 ## Field to body: the `body` property
@@ -128,6 +127,14 @@ lb = notebook.add_block('core.var<implicit>')
 notebook.connect_block_property('Link Field', 'body', lb['id'], 'Input')
 notebook.rename_variable(lb['id'], 'Chain Link')
 ```
+
+## Drafting a cast or molded part
+
+There are no faces to tilt. Offset the untrimmed body by a field that grows with
+distance from the neutral plane, `tan(angle) × (z_neutral − |z|)`, built from math blocks
+off the draft-angle variable, then trim. One offset tilts every side face at once. It
+changes the gradient length by about 1/cos of the draft angle, so check the gradient (see
+SKILL.md's "Verifying geometry") before any later shell.
 
 ## Verify against the source formula
 
@@ -166,7 +173,8 @@ Observed on 6.2.0-rc porting Inigo Quilez's `sdCoolS` (a 2D SDF with no units).
   `core.var<real>` with length units (`0.2` → `20 mm`). Dimensionless constants
   (`0.5`, `2`, `-1`, `0.4`) can stay unitless. Connect each through its
   `scalar field` property (see "Parameters and constants"), or after the block's
-  field operand is wired.
+  field operand is wired. On 6.6+ a one-off constant can instead be set straight
+  into the operand with `units=`; keep variables for values you'll tune.
 - **`round(x/k)` as a count:** `round<real_field,real_field>` takes `Value` and
   `Interval`, so it's `divide(round(x, k), k)` — a dimensionless field you can `min`
   against a plain constant, then `multiply` by the scale length if the GLSL mixes it

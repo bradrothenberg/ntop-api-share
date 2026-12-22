@@ -212,3 +212,17 @@ The repository now contains **75 skill entries**. This update adds 43 skills fro
 | [technical-product-film](../../.agents/skills/technical-product-film/SKILL.md) | Plan, build, review and revise a short product or engineering film as code, with frames rendered by scripts and assembled with FFmpeg |
 
 The Concorde skills describe a parametric nTop model of the aircraft fitted to a lidar scan, with CFD, renders and a design study. They name files in that project's own repository, which is not part of this checkout. Machine names, network addresses, cloud project and bucket names, and staff contacts in the infrastructure skills (gb300, concorde-remote-machines) are placeholders. The ntop-notebook-api skill gains four reference files and helper scripts that the new skills link to. Existing skills in this repository were not changed.
+
+## Skills refreshed on 22 December 2026
+
+The skill count stays at **75**. Eight skills that share text with the team skills repository were brought up to its 14 December 2026 state, which its maintainers checked against nTop 6.6.1-rc. This repository did not re-run those checks.
+
+| Skill | What changed |
+|---|---|
+| ntop-notebook-api | Enum and `real_field` inputs set directly from 6.6. `batch_probe.py` sets its length unit directly and `summarize_graph.py` prints enum values. The main text gains a short section on builds after 42926. |
+| ntop-modeling | The main text is shorter and covers sequencing and judgment; block behaviour and field modeling detail moved into its references. |
+| ntop-modeling-logic | Draft by a position-dependent offset, the Rounded blend at radius 0, zeros that do not cross, and field-based draft and undercut checks. |
+| ntop-view-api | Display section: `view.set_color_rgb()` and `view.set_display_style()`. |
+| ntop-view-state, ntop-cad-reconstruction, ntop-meshing, ntop-block-version-audit | Corrections for 6.6 and for facts found wrong in the team audit. |
+
+Text that exists only in this repository was kept. The release labels in each skill's front matter were not changed.

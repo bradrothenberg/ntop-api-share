@@ -84,8 +84,11 @@ problems that bounded batches and `paused_updates()` do not adequately resolve.
 Routine pruning, simplification, or section cleanup should use direct API edits,
 not export/filter/reimport reconstruction.
 
-- **A minimal recipe is a working fallback for an enum the console can't set
-  directly**, confirmed live for a blend-type enum on a boolean union: write
+- **Before 6.6 only: a minimal recipe is a working fallback for an enum the
+  console can't set directly.** From 6.6 set enums with `set_block_input()`
+  and read their options from `get_block_input_meta()` (see
+  [blocks and wiring](blocks-and-wiring.md)). Don't use this there. On an
+  older build it was confirmed live for a blend-type enum on a boolean union: write
   a minimal recipe JSON containing *only* the enum variable, import it, then
   `connect_block_property()` the resulting block into the target's enum
   input.
@@ -94,9 +97,9 @@ not export/filter/reimport reconstruction.
   {
     "body": [
       {
-        "contents": { "type": "blend_enum", "value": { "enum": 1 } },
+        "contents": { "type": "blend_enum", "value": { "enum": 2 } },
         "id": "inst1",
-        "name": "Blend Type Import",
+        "name": "Sharp Blend",
         "type": "blend_enum",
         "variable": true
       }
@@ -106,10 +109,11 @@ not export/filter/reimport reconstruction.
   }
   ```
 
-  Importing this adds a new top-level `core.var<blend_enum>` whose live id is
-  whatever `name` was given (e.g. `"Blend Type Import"` — not `inst1`, that's
-  only the recipe-internal ref). Then `connect_block_property('Blend Type
-  Import', '', targetBlockId, 'Blend Type')` — `clear_block_input()` first if
+  For `blend_enum`, 0 is Rounded and 2 is Sharp (the value above; 6.5.3). Importing
+  this adds a new top-level `core.var<blend_enum>` whose live id is
+  whatever `name` was given (here `"Sharp Blend"` — not `inst1`, that's
+  only the recipe-internal ref). Then `connect_block_property('Sharp Blend',
+  '', targetBlockId, 'Blend Type')` — `clear_block_input()` first if
   the target's enum input is already wired to something else. Verify the
   value actually landed (not just that the wire took) by re-exporting the
   recipe and reading the target's enum input back as a reference to a
@@ -117,12 +121,12 @@ not export/filter/reimport reconstruction.
   input can read back `value: None` either way, wire or no wire, so it can't
   confirm this on its own.
 
-  Check each enum's own docs page for its index mapping before assuming a
-  value — it's typically not discoverable from a block registry or the
-  console itself.
+  On these older builds, check each enum's own docs page for its index
+  mapping before assuming a value. The console there doesn't list it (6.6's
+  `options` do).
 
   **Unit enums take an id, not an index** (`unit_length_enum` and the other
-  `unit_*_enum` types, 6.4.0-rc): `"value": { "id": "mm" }`. The `{"enum": 1}`
+  `unit_*_enum` types, 6.4.0-rc): `"value": { "id": "mm" }`. The `{"enum": <index>}`
   form fails the whole import with `Failed to import the recipe at "...": Error
   adding roots`. An exported recipe that already sets the enum shows the
   right form. A unit enum left unset (e.g. `import_points`' `Units`) reads back

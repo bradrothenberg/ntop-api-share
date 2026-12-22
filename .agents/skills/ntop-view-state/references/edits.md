@@ -37,6 +37,11 @@ No live nTop involved — reopening the file afterward just shows the framed vie
 
 ## Visibility / colour / transparency
 
+On nTop 6.6+ with the notebook open, don't edit the file for these: `set_block_visibility()`,
+`view.set_color_rgb()` (alpha sets transparency) and `view.set_display_style()` do it live,
+and the changes are saved with the notebook (see `ntop-view-api`). The file edits below are
+for older builds or for files you can't open.
+
 Walk the `view` chunk's entries, match each by its integer `id` against `code[].id` in
 the owning block group's `main → fn` chunk (use `code[].name` for a human label), and set
 `visible`, the `color` attribute, or `transparent` + `opacity` (plus their mirrored
@@ -53,8 +58,8 @@ this is the only place to change. Leave `display_mode` (id 11) alone; its meanin
 known. **Verified on nTop 6.4.3:** rotating the three values by changing one digit each
 (file size and chunk table unchanged) opened cleanly via `notebook.open_notebook()`, and
 a screenshot showed each sphere in its new style. Only same-length edits have been tried.
-The live API can't do this: neither `notebook` nor `view` exposes display style
-on the build checked (6.4.3), so this edit is file-only (or a manual GUI change).
+Before nTop 6.6 the live API couldn't do this (checked on 6.4.3). From 6.6,
+`view.set_display_style()` does it live, with the same three names.
 
 ## Sections
 

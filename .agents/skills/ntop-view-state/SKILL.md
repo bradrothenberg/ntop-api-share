@@ -27,11 +27,11 @@ blocks in the first section); or set the camera reliably (an in-GUI camera-JSON
 copy/paste shortcut, where one exists, can stop responding after repeated use).
 Newer builds close some of these gaps live: `get_block_visibility()` /
 `set_block_visibility()`, `delete_section()`, and, on builds with the view API,
-`view.get_camera()` / `view.set_camera()` (see
+`view.get_camera()` / `view.set_camera()`, and from nTop 6.6 `view.set_color_rgb()`
+(colour and transparency) and `view.set_display_style()` (see
 [`ntop-view-api`](../ntop-view-api/SKILL.md)).
 Prefer those whenever the running build has them; this skill is for the saved file
-with nTop closed, or for what the live API still can't do (colour, transparency, display
-style: diffuse / shiny plastic / brushed metal). GUI
+with nTop closed, or for what an older build's live API can't do. GUI
 automation, where available, hits the same walls from the other side — it can move the
 *view* but has no first-class visibility/colour setter either.
 

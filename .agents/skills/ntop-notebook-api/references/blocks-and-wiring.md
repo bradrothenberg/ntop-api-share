@@ -122,17 +122,21 @@
   consumers' inputs are left empty, so move anything you want to keep out
   first. It refuses to delete the notebook's only section. There is no
   section rename on any build.
-- `collapse_section(section_id)` / `expand_section(section_id)` (build
-  43012+) fold a section's blocks behind its header or back into view —
-  display only, the blocks underneath still build and are still reachable by
-  id either way. Both are idempotent and both raise on an unknown id. There's
-  no way to read a section's current collapsed state back, which is fine
-  since calling the "wrong" one is a no-op, not an error. For a single
-  block, 6.5+ has `set_block_is_expanded()` and `get_block_info()["isExpanded"]`
-  (see SKILL.md, "Finding blocks").
-- **Destructive calls take no confirmation.** New-notebook/open-notebook
-  equivalents discard unsaved work silently; save-as/export-recipe
-  equivalents overwrite. Flag these before running one.
+- `collapse_section(section_id)` / `expand_section(section_id)` fold a
+  section's blocks behind its header or back into view — display only, the
+  blocks underneath still build and are still reachable by id either way.
+  Both are idempotent and both raise on an unknown id. There's no way to read
+  a section's current collapsed state back, which is fine since calling the
+  "wrong" one is a no-op, not an error. `expand_section` after an API
+  collapse has drawn an empty section (blocks still listed; 6.3.3): a manual
+  collapse and expand redraws it.
+- **`set_block_is_expanded(block_id, is_expanded)`** (6.5+) sets one block's
+  expand/collapse toggle, reaching the same ids as `get_block_info()`, whose
+  dict (and those from `add_block()` and `list_blocks()`) carries
+  `isExpanded`; a variable reports the `isExpanded` of the block it holds.
+  Setting the current state succeeds; a floating comment raises `cannot be
+  expanded or collapsed`. Display only. Whether collapsing blocks this way
+  saves rebuild time like collapsing sections does is unmeasured.
 
 ## Updating a block's version
 
@@ -163,25 +167,16 @@ one of two shapes depending on where the old block sits:
   (list_id, "0")` then gives that slot's actual `blockId`. Chase this from a
   named anchor down rather than trying to reuse ids from an exported-recipe
   dump — **recipe ids and live console ids are different namespaces.**
-- **Some enums cannot be set through the console API at all**, on any block —
-  `set_block_input()` may raise naming the enum type as unsupported, and
-  `get_block_input_meta()` may read back `value: null` even on a fresh
-  default. A scripted version-swap may have to leave that field on whatever
-  the new block's default is and flag it for a manual re-pick in the UI
-  afterward. See recipe import in [verification and recipe import](verification-and-recipe-import.md)
-  for a working fallback.
-- **A literal numeric value for a `real_field` input (`Blend Radius`, say)
-  needs a `core.var<real>` wrapper with its value set *with explicit units*,
-  not a bare number.** `set_block_input()` refuses `real_field` outright, so
-  the fix is `connect_block_property()` from a `real`-typed source. That
-  source has to actually carry the right dimension: setting a value on the
-  wrapper with no `units=` succeeds at call time and reads back as correctly
-  wired — and then sits `e_DIRTY` forever with no error surfacing anywhere
-  (the same silent-failure shape as the Units section below). The build-time
-  error, once surfaced (`block_state()` on the specific failed block, not the
-  variable several hops upstream), names it precisely: `"'Blend Radius'
-  requires units of length, but received no units."` Always pass units on
-  the wrapper's own `Input`, not just on the thing consuming it.
+- **A swap to a new block version copies enums with `set_block_input()` on
+  6.6+** (see the enum rules below). Before 6.6 enums couldn't be set or read,
+  so a scripted swap had to leave them at the new block's default and flag
+  them for a manual re-pick.
+- **A `real` wired into a `real_field` input must carry units.** A
+  `core.var<real>` set with no `units=` wires without error, then leaves the
+  consumer `e_DIRTY` with no error anywhere. `block_state()` on the consumer
+  names it: `"'Blend Radius' requires units of length, but received no
+  units."` On 6.6+ you can skip the variable and set the number directly with
+  `units=` (below). Before 6.6, wiring a variable was the only way.
 - **Typed-variable helpers exist as a shorter route to the same wrapper.**
   `add_real_variable(name, value, units)`, `add_point_variable()` and
   `add_vector_variable()` create a named, unit-carrying variable in one call
@@ -216,7 +211,10 @@ one of two shapes depending on where the old block sits:
   property wire out of the block (`max point` feeding another block's
   `Center Point`) resolves to the variable too — confirmed in an exported
   recipe. So "name it as a variable" doesn't require rebuilding the
-  connections when the block was first wired anonymously.
+  connections when the block was first wired anonymously. On 6.3.3 it has
+  also left the original consumer's input empty with no error, so after
+  promoting, re-read each consumer with `get_block_input_meta()` and
+  reconnect any input that came back empty.
 - `add_variable(name)` with no `block_id` makes an **empty** variable —
   typically `core.var_any<any>` with no `Input` parameter at all, so it can't
   be given a literal value until something is wired into it.
@@ -316,33 +314,37 @@ output).
   has worked this way all along — see "A variable passes the wrapped block's
   properties straight through" above.)
 - **Types that round-trip:** `real`, `vector`, `point`, `bool`, `integer`,
-  `text`, with `text` codepoint-exact on non-ASCII. Enums are refused in both
-  directions, with an error naming the supported types, and so is
-  `real_field` — you can give it a *unit* but not a value.
-- **Enum support is build-specific and incomplete.** On a given build,
-  ordinary setters/readers may not support enum values, and a null metadata
-  value doesn't establish whether the dropdown is empty. Avoid repeated
-  unsupported probes. Inspect block documentation and the GUI dropdown or a
-  saved recipe, then verify the consumer builds. GUI selection is a working
-  fallback; recipe import is another when a supported enum setter isn't
-  available.
-  **Known default: `boolean_union<...>[5.44.0]`'s Blend Type is rounded**
-  (recipe `"enum": 0`; 6.2.0-rc). The console reads it back as `None`, but a
-  field probe in the concave seam of a cube/sphere union with a 3 mm Blend
-  Radius read −0.09 mm where a sharp union reads +0.55 mm — the fillet is
-  there. So a smooth union needs only a Blend Radius, no enum change. The
-  same probe (sample the seam, compare with the sharp `min`) settles any
-  other blend default you can't read.
-- **`volumetric_rule` (the lattice type on `graph_unit_cell` and the
-  infill/lattice toolkit blocks) can't be set unattended at all** on
-  6.3.x. The console refuses it, and the recipe-import fallback rejects
-  `{"enum": N}` (and every other value encoding tried) with `Error adding
-  roots`, while a wrong type name gives `Invalid type`. So the type is
-  known, but the value format isn't accepted. `permutation_enum` (unit-cell
-  orientation) imports fine with `{"enum": 0}`. Build the rest of the
-  lattice chain and have the user pick the cell in the GUI dropdown (one
-  click). nTop's docs list the index table (`.../enums/volumetric-rule`, for
-  example Body centered cubic foam = 21) in case a later build accepts it.
+  `text`, with `text` codepoint-exact on non-ASCII, and from 6.6 enums and a
+  number in a `real_field`. `file_path` and lists are still refused in both
+  directions, with an error naming the supported types.
+- **Enums (drop-downs) are read and set directly from 6.6.**
+  `get_block_input_meta()` lists `options`, each `{"id", "name",
+  "numericId"}` in drop-down order, and `get_block_input()` returns the
+  option's name. `set_block_input()` takes the `id` or `name` as a str, or the
+  `numericId` as an int. Use the `id` in scripts: names can change.
+  - **Names match case-sensitively** (`"ROUNDED"` raises), and a bad value
+    raises with every option listed.
+  - **`id` and `numericId` can differ.** Blend Type's Continuous is id `"4"`
+    but numericId `3`, so `"4"` and `4` aren't the same option. Look them up
+    in the metadata; don't guess.
+  - **Some options have no `numericId`** (`unit_length_enum`'s `nmi`), and
+    `volumetric_rule` ids are GUIDs. Its numericIds follow nTop's enum
+    table (21 = Body centered cubic foam), and setting one builds the cell.
+  - **An enum variable is `core.var<unit_length_enum>`** (or the type
+    you need) from `add_block()`, set through `Input` like any other
+    variable. Connect it to feed one value into several blocks.
+  - Before 6.6 the console refused enums in both directions. On an older
+    build, use the [recipe-import fallback](verification-and-recipe-import.md)
+    or ask the user to pick from the drop-down.
+  **Known default: a boolean's Blend Type is Rounded** (option `"0"`). 6.6
+  reads it back as `"Rounded"`; older builds read `None`. So a smooth union
+  needs only a Blend Radius, no enum change.
+- **A `real_field` input takes a plain number from 6.6**, with `units` like a
+  `real` (`set_block_input(union, 'Blend Radius', 3)`). `get_block_input()`
+  returns the constant, or, when a `real` feeds it, that real's value. When
+  another block's computed field feeds it, it returns `None`. Before 6.6
+  only a unit could be given, so a number had to come from a connected `real`
+  (below).
 - **No coercion between types.** A float into an `integer`, an `integer`
   into a `bool`, or a number into a `text` all raise and leave the old value
   in place.
@@ -354,10 +356,9 @@ output).
   three-item list even if a docstring says two — trust what comes back over
   the docstring.
 - **A `real` connects into a `real_field` input through its `scalar field`
-  property** (every real has one), in any order. That's how a boolean's
-  `Blend Radius` gets driven: `set_block_input` refuses it, but
-  `connect_block_property(realVar, 'scalar field', boolean, 'Blend Radius')`
-  works. Connecting the real's own output also works for a single-field
+  property** (every real has one), in any order. Use it to drive a boolean's
+  `Blend Radius` from a shared variable (and, before 6.6, to set it at all):
+  `connect_block_property(realVar, 'scalar field', boolean, 'Blend Radius')`. Connecting the real's own output also works for a single-field
   input like `Blend Radius`. On a field math block it's refused until another
   operand already holds a field (`only fits parameter "Operand A" ... "subtract<real,real>"
   overload`; 6.3.3 to 6.5.3). See `ntop-modeling`'s field-modeling reference.
@@ -406,18 +407,19 @@ input_name, units)` and `get_block_input_units(block_id, input_name)`.
   inputs typically report `'deg'`, and setting with `units='rad'` converts
   correctly. A manual `degrees * pi / 180` workaround usually isn't needed.
 - **Not every angle input has a dimension.** Rotation Transform's `Angle` is a plain
-  `real`: `set_block_input(rt, 'Angle', 90, 'deg')` raises `carries no unit, so a value
-  for it cannot be given in deg` (6.3.3 to 6.5.3). Wire it from a variable created with
-  `units='deg'` instead.
-- **A wired unitless angle is read as radians.** Rotation Transform's Angle reads a
-  typed literal `90` as degrees, but a wired dimensionless real `90` as radians
-  (observed on 6.4.2-rc: it rotated (1,0,0) to (−0.448, 0.894, 0)). Nothing errors,
-  and a hole pattern built that way can come out off by a few degrees with the right
-  volume, so only a probe catches it. Create every angle variable with units `deg` (or
-  `rad`) and probe one rotated point after building.
+  `real` with no unit, and how it reads `90` depends on how the value arrives:
+  - typed in as a number: degrees.
+  - set with a unit: refused. `set_block_input(rt, 'Angle', 90, 'deg')` raises
+    `carries no unit, so a value for it cannot be given in deg` (6.3.3 to 6.5.3).
+  - wired from a unitless variable: **radians**, with no error (6.4.2-rc: it rotated
+    (1,0,0) to (−0.448, 0.894, 0)). A hole pattern built that way can come out off by a
+    few degrees with the right volume, so only a probe catches it.
+
+  So wire it from a variable created with `units='deg'` (or `rad`), and probe one
+  rotated point after building.
 - Asymmetry to keep straight: `set_block_input_units()` takes `real` and
   `real_field` and refuses `vector`/`point`; `units=` on `set_block_input()`
-  takes `real`, `vector` and `point` and refuses `real_field`. A
+  takes `real`, `vector` and `point`, plus `real_field` from 6.6. A
   `vector`/`point` converts but records nothing (its three boxes share one
   expression), so it keeps displaying the notebook's own units.
 - **Negate with `multiply(x, -1.0)`, never `subtract(0.0, x)`.** A
@@ -427,10 +429,10 @@ input_name, units)` and `get_block_input_units(block_id, input_name)`.
   dimensioned. Treat any `add`/`subtract` with a bare literal on one side and
   a unit-carrying value on the other as suspect.
 - **`real_field` inputs (offset distance, blend radius, lattice beam
-  thickness) take a length by wire, not by value.** `set_block_input()`
-  refuses `units=` on a `real_field`, so a literal set there is
-  dimensionless. Create a `core.var<real>` with explicit units and wire it
-  in.
+  thickness, field-math operands) take a length by value from 6.6:**
+  `set_block_input(m, 'Operand B', 0, 'mm')` built `max(field, 0)` fine
+  (6.6.1-rc). Before 6.6 they refused a value, so a `core.var<real>` with
+  explicit units had to be wired in.
 - **A dimension mismatch through `connect_block_property()` doesn't raise at
   wire time — only `set_block_input()`'s own value+unit mismatches do.**
   Wiring an already-dimensionless variable's output into a length-typed
@@ -549,6 +551,14 @@ Filling a list input:
   graph didn't fan out per item.
 
 ## Block-specific gotchas
+
+- **Names that don't match a guess** (6.3.3–6.4.2):
+  - "Section Body" is `extract_section<implicit,plane,real>[5.20.0]`; a `section_body` mask finds nothing.
+  - `circle<point,real,vector>[5.20.0]` outputs a profile with no `length` property.
+  - `cone<...>` and `cylinder` return their own type: wire their `body` property into an `implicit` input.
+  - `core.if<bool,any,1>` is the scalar branch; its `any` inputs refuse units, so wire named
+    length variables into Then/Else instead of literals.
+  - A `vector`'s `unit vector` and `length` are properties, not blocks.
 
 - **`text_from_scalar`'s precision is significant figures, not decimal
   places**, and `0` leaves it `e_DIRTY`. Use `3` for something like a NACA

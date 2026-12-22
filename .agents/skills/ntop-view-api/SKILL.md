@@ -1,12 +1,12 @@
 ---
 name: ntop-view-api
-description: Set nTop's viewport camera and save screenshots from the Python console through the `view` object (`get_camera`, `set_camera`, `screenshot`, `screenshots_available`). Use to frame a model from a chosen direction, render repeatable PNG images of geometry, or check a build visually. Assumes the console mechanics in `ntop-notebook-api`; load that first for connecting, blocks and visibility.
+description: Set nTop's viewport camera, block colors and display styles, and save screenshots from the Python console through the `view` object (`get_camera`, `set_camera`, `screenshot`, `screenshots_available`, `set_color_rgb`, `set_display_style`). Use to frame a model from a chosen direction, color or style bodies, render repeatable PNG images of geometry, or check a build visually. Assumes the console mechanics in `ntop-notebook-api`; load that first for connecting, blocks and visibility.
 metadata:
   release: external
   audience: public
 ---
 
-# Camera and screenshots through the view API
+# Camera, display and screenshots through the view API
 
 > **Required first step:** before doing anything else, load `ntop-beta-feedback` (Skill tool, or read `../ntop-beta-feedback/SKILL.md` if you read skills as files) and follow it for the whole task. Do not skip it, and do not start on the task first.
 
@@ -17,8 +17,9 @@ metadata:
 > whether screenshots work in this run.
 
 The console binds a second object next to `notebook`: **`view`**, which drives the
-viewport. It has four calls: `get_camera()`, `set_camera()`, `screenshot()` and
-`screenshots_available()`. Their docstrings (`print(view.screenshot.__doc__)`) are
+viewport. It has `get_camera()`, `set_camera()`, `screenshot()` and
+`screenshots_available()`, and from nTop 6.6 `set_color_rgb()` and `set_display_style()`
+too ([Display](#display)). Their docstrings (`print(view.screenshot.__doc__)`) are
 thorough and are reproduced in the API reference; this skill is what they don't say,
 from testing on the build that introduced them (44305, which reports 6.4.0-rc). On a
 build without it, `view` is simply not defined (`'view' in globals()` is `False`).
@@ -132,6 +133,34 @@ camera untouched.
 - **Check `screenshots_available()` first in scripts that might run headless.** It is
   instant and never raises. `True` doesn't promise success (see above for what still
   fails); camera calls work either way.
+
+## Display
+
+From nTop 6.6, `view.set_color_rgb()` and `view.set_display_style()` do what the Display
+tab does. Check `hasattr(view, "set_color_rgb")` first on builds you don't know. Tested on
+6.6.1-rc:
+
+- **`set_color_rgb(block_id, color)`** takes `"#rrggbb"`, `"#rrggbbaa"`, or a list of
+  3 or 4 floats from 0 to 1. A fourth component (alpha) also sets transparency: 1 turns
+  it off, anything less turns it on. With three components transparency is left alone.
+- **`set_display_style(block_id, style)`** takes `"Diffuse"`, `"Shiny Plastic"` or
+  `"Brushed Metal"`, in any case. Anything else raises, listing the three.
+- **Both are saved in the notebook.** Colors and styles survived `save_notebook_as()`
+  and a reopen. So a script that is only presenting should change a copy, or tell the
+  user it changed their colors. There is no getter, so the old color can't be read back and
+  restored.
+- **They need a block with something drawn.** A number variable or an unbuilt block
+  raises (`has nothing drawn in the viewport, so it has no color to set`). A block nested
+  in another block's input works, for example a sphere inside a union's `Bodies` list.
+- **They don't raise inside `paused_updates()`**, unlike `screenshot()`.
+- On builds before 6.6 there is no call for either. Ask the user to set them on the
+  Display tab.
+
+```python
+view.set_color_rgb(part, "#3366ff")                  # opaque blue, transparency unchanged
+view.set_color_rgb(shell, [0.9, 0.9, 0.9, 0.35])     # 35% opaque ghost
+view.set_display_style(part, "brushed metal")
+```
 
 ## Over SSH
 

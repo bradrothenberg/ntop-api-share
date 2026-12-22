@@ -13,7 +13,7 @@ The graph walk (`walk_graph`) classifies each input of the old block:
 | `ref` | a wire to a variable or a top-level block | `connect_block_property(src, '', new, input)` |
 | `ref` + `props` | a wire to a *property* (`Body.bounding box`) | same, with the property chain. The live API can't name the property, so it's read from the recipe |
 | `owned` | a block sitting inside the input | same call. It moves the nested block into the new block |
-| `opaque` | a dropdown, or a number typed into a field input (Blend Radius) | can't be set from the console: compared through the recipe after the run |
+| `opaque` | a dropdown, or a number typed into a field input (Blend Radius) | a number is set with `set_block_input` (nTop 6.6+). A dropdown, or a number an older build refuses, is compared through the recipe after the run |
 | `empty` | nothing there | skipped |
 
 The recipe (`export_as_recipe(..., recipe_only=True)`) is only read, never imported. Its

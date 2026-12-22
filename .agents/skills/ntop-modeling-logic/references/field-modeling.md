@@ -57,7 +57,8 @@ field's `.length` property. There's no separate length block.
 ## Parameters, constants and units
 
 - Make scalar parameters (`le`, `r1`, `r2`) values with length units, and feed them
-  into field operands. A scalar promotes to a field.
+  into field operands as fields: connect the value's `scalar field` property. A plain
+  scalar can be refused until another operand already holds a field (6.3.3 to 6.5.3).
 - **Constants are real operands.** The `0.0` in `max(x, 0.0)` is a term in the formula.
   It needs length units to combine with a length field. Don't drop it.
 - **Dimensionless vs. length.** A unitless value (`sin` of an angle, a ratio) may not

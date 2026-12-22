@@ -1,6 +1,6 @@
 ---
 name: ntop-block-version-audit
-description: Audit old .ntop notebooks for outdated block versions and update them through the nTop Python Console, marking every block that can't be updated and why. Use after an nTop release (read its release notes, find affected files, update them), or whenever the user wants to find which notebooks use old or deprecated blocks, bulk-update block versions, check a folder of .ntop files against the current build, or get a report of blocks that need a manual update. Requires `ntop-notebook-api` (console mechanics) and `ntop-beta-feedback`.
+description: Audit old .ntop notebooks for outdated block versions and update them through the nTop Python Console, marking every block that can't be updated and why. Use after an nTop release (read its release notes, find affected files, update them), or whenever the user wants to find which notebooks use old or deprecated blocks, bulk-update block versions, check a folder of .ntop files against the current build, or get a report of blocks that need a manual update.
 metadata:
   release: external
   audience: public
@@ -149,8 +149,9 @@ Per file: copy it to `OutDir\updated\`, open the copy, then for each outdated bl
 4. If the checks pass, save the copy as a checkpoint. If not, reopen the last checkpoint and
    mark the block `NOT_UPDATABLE` with a reason code.
 
-Dropdowns (enums) can't be set from the console, so after the run each dropdown is compared
-with the original through an exported recipe (read-only). One that changed makes the block
+The scripts don't set dropdowns (enums), because the console couldn't before nTop 6.6.
+Instead, after the run each dropdown is compared with the original through an exported
+recipe (read-only). One that changed makes the block
 `PARTIAL`, with the exact option to re-pick. The mechanics and every status and reason code
 are in [references/swap-mechanics.md](references/swap-mechanics.md). Read it when a block
 fails, before telling the user why.

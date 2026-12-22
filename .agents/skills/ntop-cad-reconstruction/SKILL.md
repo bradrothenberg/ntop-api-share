@@ -108,11 +108,10 @@ unchanged.
 A compound implicit field built from several booleans is not guaranteed to be a
 signed-distance field, even where its zero surface (the visible geometry) looks
 correct. A rounded blend at zero radius can preserve the same zero set as a sharp
-boolean while still changing interior field values — check your build's actual blend
-enum and boolean semantics (`ntop-notebook-api`'s
-[recipe-import fallback](../ntop-notebook-api/references/verification-and-recipe-import.md)
-covers reading an enum's index mapping) before relying on exact min/max field algebra
-anywhere downstream.
+boolean while still changing interior field values. Check the blend enum's actual
+value (`get_block_input()` reads it on nTop 6.6+; see `ntop-notebook-api`'s
+[blocks and wiring](../ntop-notebook-api/references/blocks-and-wiring.md)) and the
+boolean's semantics before relying on exact min/max field algebra anywhere downstream.
 
 Two bodies that touch only along a shared face, with no real overlap, leave an
 internal zero-sheet inside a min/union field even though the visible exterior looks

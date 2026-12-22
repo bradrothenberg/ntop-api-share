@@ -1,6 +1,6 @@
 ---
 name: ntop-modeling-logic
-description: How to do implicit (field-based) modeling in nTop when your instincts come from B-rep CAD. Covers thinking in fields instead of faces and edges, the implicit equivalent of common CAD moves (fillet, chamfer, through-hole, up-to-face, shell, pattern), boolean order, blend timing, overbuild-then-trim, overlap tolerances, distance vs. non-distance fields, building bodies from field math, and checking geometry by sampling the field. Use whenever you plan or build geometry in nTop, through any interface, and especially when the CAD way to do something doesn't exist or behaves differently.
+description: How to do implicit (field-based) modeling in nTop when your instincts come from B-rep CAD. Covers thinking in fields instead of faces and edges, the implicit equivalent of common CAD moves (fillet, chamfer, through-hole, up-to-face, shell, pattern), boolean order, blend timing, overbuild-then-trim, overlap tolerances, distance vs. non-distance fields, building bodies from field math, drafting cast or molded parts, checking geometry by sampling the field, and field-based manufacturability checks (draft, undercut rays, mold halves). Use whenever you plan or build geometry in nTop, through any interface, and especially when the CAD way to do something doesn't exist or behaves differently.
 metadata:
   release: external
   audience: public
@@ -51,6 +51,7 @@ What follows from that:
 | Shell with a face removed | Shell the whole body, then subtract a tool through the opening | There's no face to remove; the opening is just another boolean. |
 | Size each part exactly so mating faces touch | Stagger or overlap them, or derive one from the other (`solid = blank − fluid`) | Coincident zero surfaces between bodies break meshers and solvers downstream. |
 | Scale a part non-uniformly | Expect a non-distance field; check the gradient before you offset or shell it | Stretching scales the gradient, so offsets come out scaled too. |
+| Draft the faces of a cast or molded part | Offset the untrimmed body by a field that grows with distance from the neutral plane, `tan(angle) × (z_neutral − \|z\|)`, then trim | There are no faces to tilt. A position-dependent offset tilts every side face at once. It slightly changes the gradient length (by about 1/cos of the draft angle), so check it before any later shell. |
 | Measure the result: bounding box, volume, mass | Also probe the field at the points the design predicts | Volume and bounding box can match while the shape is wrong. |
 | Delete a feature to get rid of it | Rebuild without it | A body booleaned away is still inside the composition. |
 
@@ -79,12 +80,32 @@ What follows from that:
   gradient length isn't 1. Before you offset or shell a remapped, scaled or hand-written
   field, check the gradient length (see "Verifying geometry"). See
   [non-SDF example](examples/non_sdf_example.md).
+- **Fix field quality in the field, not by meshing.** Meshing a body and importing the
+  mesh back as an implicit does give a clean distance field, but it is slow, loses
+  sharp detail at the mesh size, and cuts the model's link to its parameters. Look for a
+  field-only construction first: a remap that shifts or scales a field back to unit
+  gradient, a different partner field in a blend, or a boolean order that never makes
+  the bad field. Use the mesh round trip only when no field construction exists, and
+  say so.
 - **Keep it parametric.** Drive positions and sizes from a few named design parameters
   rather than hard-coding coordinates you computed by hand. In an implicit model, a
   change to a parameter recomputes everything downstream for free.
 
 ## Modeling gotchas
 
+- **Blend radius 0 isn't Sharp.** A boolean's Blend type defaults to Rounded. At radius
+  0 its surface is right, but its field isn't a distance (seen on 6.5.3):
+  - **Union:** where both bodies overlap it reads `−sqrt(a² + b²)`, not `min(a, b)`
+    (−4.24 where a sharp union reads −3).
+  - **Intersect:** beside faces that coincide it reads about √2 × the distance outside
+    (1.414 where a sharp one reads 1.0).
+
+  Anything that later reads field values inherits the error: an offset or shell (a
+  thinner wall), a downstream blend, a probe of a thickness, and the field-based checks
+  under "Analysis on the field". When you want an exact `min` or `max`, set Blend type
+  to Sharp. Large blends also grow convex outlines away from the seam (a 14 mm blend grew
+  an r16 boss by 3–4 mm on 6.4.2), so keep blends small where the outline matters, and
+  probe it.
 - **Overlap boolean tools; don't butt them flush.** A tool whose face coincides with
   the target's face gives two zero surfaces at the same location, which shows up as
   surface noise at the cut and as unexpected results under later offsets. When a tool
@@ -94,6 +115,10 @@ What follows from that:
   can't hit anything it shouldn't, an infinite tool is best: subtract a 2D profile or a
   half-space, which has no end faces at all. See
   [boolean subtract invisible zeros](examples/boolean_subtract_invisible_zeros.md).
+- **Don't taper a feature to zero against another surface.** A rib or boss that thins
+  to nothing where it meets a wall leaves a grazing end that a smooth union turns into a
+  bump on the wall. Give the feature full section to the end and trim it with a plane, or
+  stop it short with a rounded end.
 - **The overlap rule also applies between separate bodies.** When two bodies are used
   together downstream (fluid and solid domains in a CHT model, parts of a multi-body
   export, a body and the region used to select its boundary), any face they share in
@@ -150,37 +175,21 @@ known-solid and a known-void point rather than assuming it.
 - **Bounding boxes can lie once a polar-array body is in a union.** If a reported box
   is impossible (larger than every individual body's own box), probe the predicted
   true face instead.
+- **Watch for zeros that don't cross.** A field can be exactly 0 on a whole sheet
+  without changing sign across it. The simplest case is `min(a, −a) = −|a|`: zero
+  where `a` is, negative on both sides. Any min/max composition that uses a field and
+  its own negation (classification fields like `min(a, max(−a, b, …))`) can do the
+  same, and so can two bodies whose faces touch exactly. On a sample grid these sheets
+  look like surfaces that aren't there. When you classify points by sign or find
+  surfaces by sign changes:
+  - keep sample points off round coordinates, where the sheets tend to sit;
+  - decide what an exact 0 counts as (for example "not inside") and apply it everywhere;
+  - count a sign change as a surface only when the values on either side differ by a
+    real amount, say a third of the sample spacing for a distance-like field.
 - **Probe as you build.** Check each feature right after adding it. A mistake found
   then is cheap; found after five more booleans, it isn't.
 
-## Field modeling
-
-Some geometry is easiest to write directly as field math, such as a GLSL or paper
-signed-distance function. See [field modeling](references/field-modeling.md) for the
-position field, the GLSL-to-block mapping, turning a field into a body, extruding a 2D
-field, and checking the port against the source formula. The worked port is
-[SDF chain link](examples/sdf_chain_link.md).
-
-## Parametrizing curves
-
-For "make these curves parametric" on a profile given as fixed points, see
-[parametrizing curves](references/parametrizing-curves.md). It covers reading the
-shape family (tangent joins vs. creases), choosing design-intent parameters, and
-checking that the defaults reproduce the original.
-
-## Worked examples
-
-[examples/](examples/README.md) has four examples, ported from notebooks that were built
-and verified in nTop: union bulges, subtract tools with coincident faces, a
-non-distance field, and a GLSL SDF port. Each shows bad, better and best versions side
-by side, with the reasons and the expected probe values.
-
-
-## Additional notes
-
-The sections below were only in the copy at `skills/ntop-modeling-logic`. They are kept as written.
-
-### Analysis on the field
+## Analysis on the field
 
 Many manufacturability checks don't need a mesh. The field already answers "how far is
 the nearest material?" and "is there material in that direction?":
@@ -200,3 +209,26 @@ part and the shifted-copy unions with Sharp booleans (see "Blend radius 0 isn't
 Sharp"). See
 [field-based analysis](examples/field_based_analysis.md) for a worked case with
 expected probe values.
+
+## Field modeling
+
+Some geometry is easiest to write directly as field math, such as a GLSL or paper
+signed-distance function. See [field modeling](references/field-modeling.md) for the
+position field, the GLSL-to-block mapping, turning a field into a body, extruding a 2D
+field, and checking the port against the source formula. The worked port is
+[SDF chain link](examples/sdf_chain_link.md).
+
+## Parametrizing curves
+
+For "make these curves parametric" on a profile given as fixed points, see
+[parametrizing curves](references/parametrizing-curves.md). It covers reading the
+shape family (tangent joins vs. creases), choosing design-intent parameters, and
+checking that the defaults reproduce the original.
+
+## Worked examples
+
+[examples/](examples/README.md) has five examples. Four are ported from notebooks that
+were built and verified in nTop: union bulges, subtract tools with coincident faces, a
+non-distance field, and a GLSL SDF port. Each shows bad, better and best versions side
+by side, with the reasons and the expected probe values. The fifth, field-based
+analysis, has values worked out from the math and hasn't been built in a notebook yet.

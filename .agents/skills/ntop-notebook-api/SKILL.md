@@ -52,6 +52,16 @@ Do not let multiple agents or clients edit the same live notebook concurrently. 
 
 For reusable part inputs and imported custom definitions, use the [assembly modeling skill](../ntop-assembly-modeling/SKILL.md). Its generic pilot records build 42594 CLI conversion and readback. It does not certify the live import route or build 42926.
 
+## Builds after 42926
+
+The team references in this skill were refreshed on 22 December 2026 from notes their maintainers checked against nTop 6.6.1-rc. This repository has not re-measured them; treat them as supplied documentation until a native run confirms each one on your build.
+
+- From 6.6, enum (drop-down) inputs are read and set directly by option id, name, or number. Prefer the id in scripts. An option's id and number can differ.
+- From 6.6, a `real_field` input such as a blend radius takes a plain number with units. A variable is needed only for a value you will tune.
+- Before 6.6, keep enums and field inputs in recipes as described above.
+
+Read [blocks and wiring](references/blocks-and-wiring.md), [verification and recipe import](references/verification-and-recipe-import.md), and [batch probing](references/batch-probing.md).
+
 ## Geometry and performance
 
 Read docs/LOFTING.md for guide-driven conics, signed coordinates, cavity cuts, and local root blends.

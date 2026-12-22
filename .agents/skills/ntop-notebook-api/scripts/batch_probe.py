@@ -135,9 +135,9 @@ def _bpt_probe(body_id, points, section):
 
 # ---- file route ------------------------------------------------------------------------------
 # CSV x,y,z -> import_points -> evaluate_field + point_map -> export_point_map -> CSV x,y,z,value.
-# file_path inputs can't be set, so a connected core.var<text> holds each path. unit_length_enum
-# can't be set either, so a one-variable recipe seeds 'BP Length Unit' = mm. export_point_map
-# writes values in metres, hence x1000.
+# file_path inputs can't be set, so a connected core.var<text> holds each path. 'BP Length Unit'
+# (mm) feeds both unit_length_enum inputs: set directly on 6.6+, seeded by a one-variable recipe
+# on older builds, which refuse enums. export_point_map writes values in metres, hence x1000.
 
 _BP_UNIT = 'BP Length Unit'
 _BP_UNIT_RECIPE = ('{"body": [{"contents": {"type": "unit_length_enum", "value": {"id": "mm"}}, '
@@ -158,6 +158,28 @@ def _bpf_names(body_id=None):
     return {'imp': 'BP %s Import' % body_id, 'out': 'BP %s Export' % body_id}
 
 
+def _bp_unit_var(section, stem):
+    """Make 'BP Length Unit' = mm. nTop 6.6+ sets the enum directly; older builds refuse enums,
+    so there a one-variable recipe seeds it."""
+    v = None
+    try:
+        v = _bp_add(section)('core.var<unit_length_enum>')
+        notebook.set_block_input(v, 'Input', 'mm')
+        notebook.rename_variable(v, _BP_UNIT)
+        return
+    except Exception:
+        if v and _bp_exists(v):
+            notebook.delete_block(v)
+    rp = stem + '_unit.json'
+    with open(rp, 'w') as fh:
+        fh.write(_BP_UNIT_RECIPE)
+    notebook.import_recipe(rp)
+    try:
+        notebook.set_block_visibility(_BP_UNIT, False)
+    except Exception:
+        pass
+
+
 def _bpf_ensure(body_id, workdir, section=None, shared=False):
     """Build the file-route chain for body_id if it's missing; returns its names. shared=True
     builds the one chain batch_probe rewires per body; otherwise the chain is body_id's own."""
@@ -167,14 +189,7 @@ def _bpf_ensure(body_id, workdir, section=None, shared=False):
     _os.makedirs(workdir, exist_ok=True)
     stem = _os.path.join(workdir, 'bp' if shared else _re.sub(r'[^A-Za-z0-9]+', '_', body_id))
     if not _bp_exists(_BP_UNIT):
-        rp = stem + '_unit.json'
-        with open(rp, 'w') as fh:
-            fh.write(_BP_UNIT_RECIPE)
-        notebook.import_recipe(rp)
-        try:
-            notebook.set_block_visibility(_BP_UNIT, False)
-        except Exception:
-            pass
+        _bp_unit_var(section, stem)
     with open(stem + '_in0.csv', 'w') as fh:
         fh.write('0.0,0.0,0.0\n')
     add = _bp_add(section)

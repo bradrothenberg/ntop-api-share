@@ -6,8 +6,11 @@
 # value (checked on 6.5.3: a wire from a 10 mm variable's `negative` reads 10, not -10).
 # <wired, unreadable> = the input is wired, but the API can't say from what: a property of a
 # differently typed source (a point's x), or a list feeding a scalar input (list processing).
-# <blend_enum>, <real_field>, ... = a type the API can't read back; it may be set or unset.
-# None = a readable type (real, integer, bool, text, point, vector) that is empty.
+# <file_path>, <real_field>, ... = a value the API can't read back; it may be set or unset. A
+# real_field holding a number reads back on 6.6+, so there <real_field> means a computed field or
+# unset. Before 6.6 enums weren't readable either and show as <blend_enum>, ...
+# None = a readable type that is empty: real, integer, bool, text, point, vector, or (6.6+) an
+# enum, whose metadata lists options.
 
 _vars = {v['id']: v for v in notebook.list_variables()}
 _READABLE = {'real', 'integer', 'bool', 'text', 'point', 'vector'}
@@ -18,7 +21,8 @@ def _fmt(v):
     return repr(v)
 
 def _value(m):
-    if m.get('value') is None and m.get('type') not in _READABLE:
+    readable = m.get('type') in _READABLE or 'options' in m
+    if m.get('value') is None and not readable:
         return '<%s>' % m.get('type')
     return _fmt(m.get('value'))
 

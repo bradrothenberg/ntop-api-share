@@ -1,7 +1,7 @@
 # Batch probing (temporary workaround)
 
 > **Temporary.** Remove this file, [scripts/batch_probe.py](../scripts/batch_probe.py) and
-> every pointer to them (grep `batch-probing`) once list values can be set and read
+> every pointer to them across all skills (grep `batch-probing` and `batch_probe`) once list values can be set and read
 > directly. Observed on 6.4.0-rc.
 
 ## The problem
@@ -73,9 +73,11 @@ strings. Files go in `<tempdir>/ntop_batch_probe` (override with `workdir=`). It
 one recipe import per notebook. Its catches, handled by the script:
 
 - `file_path` can't be set; a connected `core.var<text>` holds each path.
-- `unit_length_enum` can't be set, and left unset the import stays `e_DIRTY` with no error.
-  A one-variable recipe seeds mm (see [enum recipe](verification-and-recipe-import.md#recipe-import-fallback-only)).
-  Log it once per session as a recipe workaround, not on every call.
+- `unit_length_enum` left unset keeps the import `e_DIRTY` with no error, so a shared
+  `BP Length Unit` variable (mm) feeds it. On 6.6+ the script sets that enum directly.
+  Older builds refuse enums, so there a one-variable recipe seeds it (see
+  [enum recipe](verification-and-recipe-import.md#recipe-import-fallback-only)). Log that
+  once per session as a recipe workaround, not on every call.
 - `export_point_map` writes points in the chosen unit but **values in metres**
   (14 decimals, ~1e-11 mm).
 - The export file can be stale or half-written right after the set. Call `block_state()`

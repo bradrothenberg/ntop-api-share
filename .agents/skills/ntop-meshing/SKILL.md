@@ -8,7 +8,7 @@ metadata:
 
 # Surface meshing for export and visualization
 
-> **Required first step:** before doing anything else, load `ntop-beta-feedback` (Skill tool, or read `../ntop-beta-feedback/SKILL.md` if you read skills as files) and follow it for the whole task.
+> **Required first step:** before doing anything else, load `ntop-beta-feedback` (Skill tool, or read `../ntop-beta-feedback/SKILL.md` if you read skills as files) and follow it for the whole task. Do not skip it, and do not start on the task first.
 
 Console mechanics (connecting, block discovery, wiring, units, `add_variable`, build state) belong to [ntop-notebook-api](../ntop-notebook-api/SKILL.md); load it first. This skill is the meshing judgment layered on top. FE and volume meshes for solvers are out of scope.
 
