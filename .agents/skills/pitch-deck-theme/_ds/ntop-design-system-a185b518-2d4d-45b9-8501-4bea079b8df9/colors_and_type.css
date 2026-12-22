@@ -1,0 +1,303 @@
+/* ============================================================
+   nTop Design System — colors_and_type.css
+   Import this file and you have the foundation tokens.
+   ============================================================ */
+
+/* ---------- Webfonts (Google Fonts fallbacks; replace with licensed files) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ============ COLOR ============ */
+
+  /* Core surfaces */
+  --obsidian:        #0B0D0F;   /* Primary dark surface */
+  --graphite:        #16191D;   /* App viewport / dark card fill */
+  --ink:             #14171B;   /* Slightly lifted dark fill */
+  --paper:           #F5F6F7;   /* Light-mode body */
+  --white:           #FFFFFF;
+
+  /* Neutral ramp (Steel) */
+  --steel-900:       #0F1114;
+  --steel-800:       #1B1E22;
+  --steel-700:       #2A2E34;
+  --steel-600:       #3E444C;
+  --steel-500:       #5B636D;
+  --steel-400:       #808892;
+  --steel-300:       #A7AEB6;
+  --steel-200:       #CBD0D6;
+  --steel-100:       #E6E8EB;
+  --steel-050:       #F0F2F4;
+
+  /* Brand accent — Amber (the "hot metal" glow) */
+  --amber-700:       #CC5800;   /* pressed */
+  --amber-600:       #E6661A;
+  --amber-500:       #FF7A1A;   /* primary brand accent */
+  --amber-400:       #FF9447;
+  --amber-300:       #FFB07A;   /* hover on dark */
+  --amber-200:       #FFD1AD;
+  --amber-100:       #FFE8D6;
+
+  /* Semantic (desaturated, slightly cool) */
+  --success:         #2E9E6A;
+  --warning:         #D98B1C;
+  --danger:          #D9434E;
+  --info:            #3B7FE0;
+
+  /* Plasma ramp for data-viz only — NOT decorative */
+  --plasma-0:        #0E4FA3;   /* cool — low value */
+  --plasma-1:        #4DB1B8;
+  --plasma-2:        #E7D24B;
+  --plasma-3:        #FF7A1A;
+  --plasma-4:        #C0304E;   /* hot — high value */
+
+  /* ---- Semantic tokens (light mode default) ---- */
+  --bg:              var(--paper);
+  --bg-elevated:     var(--white);
+  --bg-sunken:       var(--steel-050);
+
+  --fg1:             var(--obsidian);         /* primary text */
+  --fg2:             var(--steel-600);        /* secondary text */
+  --fg3:             var(--steel-400);        /* tertiary / captions */
+  --fg-muted:        var(--steel-300);
+  --fg-on-accent:    var(--white);
+
+  --border:          var(--steel-100);
+  --border-strong:   var(--steel-200);
+  --border-focus:    var(--amber-500);
+
+  --accent:          var(--amber-500);
+  --accent-hover:    var(--amber-400);
+  --accent-press:    var(--amber-700);
+  --accent-bg-soft:  rgba(255, 122, 26, 0.08);
+
+  /* ============ RADII ============ */
+  --r-xs:   2px;
+  --r-sm:   4px;
+  --r-md:   8px;
+  --r-lg:   12px;
+  --r-xl:   16px;
+  --r-pill: 999px;
+
+  /* ============ SPACING (4pt base) ============ */
+  --s-0:   0;
+  --s-1:   4px;
+  --s-2:   8px;
+  --s-3:   12px;
+  --s-4:   16px;
+  --s-5:   24px;
+  --s-6:   32px;
+  --s-7:   48px;
+  --s-8:   64px;
+  --s-9:   96px;
+  --s-10:  128px;
+
+  /* ============ SHADOWS ============ */
+  /* Light-mode elevation — cool, tight */
+  --elev-1: 0 1px 2px rgba(11, 13, 15, 0.04);
+  --elev-2: 0 4px 12px rgba(11, 13, 15, 0.06), 0 1px 2px rgba(11, 13, 15, 0.04);
+  --elev-3: 0 12px 32px rgba(11, 13, 15, 0.08), 0 2px 6px rgba(11, 13, 15, 0.04);
+  --elev-4: 0 24px 64px rgba(11, 13, 15, 0.12), 0 4px 10px rgba(11, 13, 15, 0.05);
+
+  /* Dark-mode "hot metal" glow — use only on primary CTA */
+  --glow-amber: 0 0 0 1px rgba(255, 122, 26, 0.4), 0 0 24px rgba(255, 122, 26, 0.18);
+
+  /* Focus ring */
+  --ring-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--amber-500);
+
+  /* ============ MOTION ============ */
+  --ease-out-expo:  cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-inout:     cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:       120ms;
+  --dur-med:        240ms;
+  --dur-slow:       480ms;
+
+  /* ============ TYPE ============ */
+  --font-display: 'Inter Tight', 'Söhne', 'Neue Haas Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale (display uses tighter tracking + line-height) */
+  --fs-hero:   clamp(56px, 8vw, 96px);
+  --fs-h1:     clamp(40px, 5vw, 64px);
+  --fs-h2:     clamp(32px, 3.6vw, 44px);
+  --fs-h3:     28px;
+  --fs-h4:     22px;
+  --fs-h5:     18px;
+  --fs-body:   17px;
+  --fs-sm:     15px;
+  --fs-xs:     13px;
+  --fs-eyebrow: 12px;
+
+  --lh-tight:  1.04;
+  --lh-snug:   1.18;
+  --lh-normal: 1.45;
+  --lh-loose:  1.6;
+
+  --tracking-tight:   -0.02em;
+  --tracking-snug:    -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.04em;
+  --tracking-eyebrow: 0.12em;
+}
+
+/* ---------- Dark-mode remapping ---------- */
+:root[data-theme="dark"],
+.ntop-dark {
+  --bg:            var(--obsidian);
+  --bg-elevated:   var(--ink);
+  --bg-sunken:     #090B0D;
+
+  --fg1:           #F2F4F6;
+  --fg2:           var(--steel-300);
+  --fg3:           var(--steel-400);
+  --fg-muted:      var(--steel-500);
+
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --elev-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --elev-3: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --elev-4: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Base body styles ---------- */
+html, body {
+  background: var(--bg);
+  color: var(--fg1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--tracking-snug);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Semantic type classes ---------- */
+.ntop-hero,
+h1.ntop-hero {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  color: var(--fg1);
+  text-wrap: balance;
+}
+
+h1, .ntop-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  color: var(--fg1);
+  text-wrap: balance;
+  margin: 0;
+}
+
+h2, .ntop-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  color: var(--fg1);
+  text-wrap: balance;
+  margin: 0;
+}
+
+h3, .ntop-h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+  font-weight: 600;
+  margin: 0;
+}
+
+h4, .ntop-h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+  font-weight: 600;
+  margin: 0;
+}
+
+h5, .ntop-h5 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-normal);
+  font-weight: 600;
+  margin: 0;
+}
+
+p, .ntop-p {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  color: var(--fg2);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.ntop-lead {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--fg2);
+  letter-spacing: var(--tracking-snug);
+}
+
+.ntop-small { font-size: var(--fs-sm); color: var(--fg2); }
+.ntop-caption { font-size: var(--fs-xs); color: var(--fg3); }
+
+.ntop-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+code, kbd, .ntop-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
+
+.ntop-code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--fg1);
+}
+
+.ntop-accent { color: var(--accent); }
+
+/* Amber rule used under section titles */
+.ntop-rule {
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: var(--s-4);
+}
+
+/* ---------- Focus visibility (applies everywhere) ---------- */
+:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+::selection {
+  background: var(--amber-500);
+  color: var(--obsidian);
+}

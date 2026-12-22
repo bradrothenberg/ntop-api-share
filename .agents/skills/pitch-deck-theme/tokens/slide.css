@@ -1,0 +1,80 @@
+/* Deck layout vocabulary — reusable slide primitives (authored at 1280×720) */
+.slide {
+  width: 1280px; height: 720px; position: relative; overflow: hidden;
+  background: var(--surface); color: var(--text-primary);
+  font-family: var(--font-sans); box-sizing: border-box;
+}
+.slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide.dark { background: var(--surface-dark); color: var(--text-inverse); }
+.slide.blue { background: var(--surface-blue); color: #fff; }
+
+/* Mono voice */
+.eyebrow {
+  position: absolute; top: 24px; left: 22px;
+  font-family: var(--font-mono); font-size: var(--text-eyebrow);
+  letter-spacing: var(--track-mono); text-transform: uppercase;
+}
+.mono { font-family: var(--font-mono); letter-spacing: var(--track-mono); text-transform: uppercase; }
+
+/* Headline */
+.headline {
+  font-size: var(--text-headline); font-weight: 600; line-height: 1.1;
+  letter-spacing: var(--track-tight); margin: 0;
+}
+.headline .deemph { color: var(--text-deemph); }
+.headline .accent { color: var(--accent); }
+
+/* Full-width rule with square end ticks */
+.rule { position: relative; height: 1px; background: var(--hairline-soft); }
+.rule::before, .rule::after {
+  content: ""; position: absolute; top: -4px; width: 2px; height: 9px; background: currentColor;
+}
+.rule::before { left: 0; } .rule::after { right: 0; }
+
+/* Dashed + dotted dividers */
+.dash-h { border: none; border-top: 1px dashed var(--gray-mid); margin: 0; }
+.dot-v { border-left: 1px dashed var(--gray-mid); }
+
+/* ■ mono label */
+.sq-label {
+  font-family: var(--font-mono); font-size: var(--text-label);
+  letter-spacing: var(--track-mono); text-transform: uppercase;
+  display: flex; align-items: center; gap: 9px;
+}
+.sq-label::before { content: ""; width: 7px; height: 7px; background: currentColor; flex: none; }
+
+/* Numbered blue chip: [01] LABEL */
+.chip { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; }
+.chip .n {
+  background: var(--blue); color: #fff; font-family: var(--font-mono);
+  font-size: 9px; letter-spacing: 0.08em; padding: 3px 12px;
+}
+
+/* Data fills */
+.fill-ntop { background: var(--data-ntop); }
+.fill-legacy { background: var(--data-legacy); }
+.fill-hatch {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 4px, #454240 4px 5px);
+}
+
+/* Giant stat */
+.stat {
+  font-size: var(--text-stat); font-weight: 600; line-height: 0.95;
+  letter-spacing: -0.03em; text-transform: uppercase;
+}
+
+/* Corner squares (quote / framed slides) */
+.corner-sq { position: absolute; width: 7px; height: 7px; background: currentColor; }
+
+/* Footer */
+.slide-footer {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 52px;
+  font-family: var(--font-mono); font-size: var(--text-footer);
+  letter-spacing: var(--track-mono); text-transform: uppercase;
+}
+.slide-footer .mark { position: absolute; left: 22px; bottom: 14px; height: 26px; }
+.slide-footer .center { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; }
+.slide-footer .right { position: absolute; right: 22px; bottom: 20px; }
+
+/* Blue quote glyph */
+.quote-glyph { color: var(--blue); font-weight: 700; font-size: 110px; line-height: 0.6; letter-spacing: -0.02em; }

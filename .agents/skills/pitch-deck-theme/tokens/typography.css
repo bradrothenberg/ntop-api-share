@@ -1,0 +1,35 @@
+/* Aeonik + Aeonik Fono — licensed brand faces (uploaded 2026-09). Full weight range.
+   Air (100) sits below Thin (200) in the family's own scale. */
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-air.otf') format('opentype'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-thin.otf') format('opentype'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-light.otf') format('opentype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-semibold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('../fonts/aeonik-black.otf') format('opentype'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-air.otf') format('opentype'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-thin.otf') format('opentype'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-light.otf') format('opentype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-semibold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Aeonik Fono'; src: url('../fonts/aeonikfono-black.otf') format('opentype'); font-weight: 900; font-display: swap; }
+
+:root {
+  --font-sans: 'Aeonik', 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Aeonik Fono', 'Fragment Mono', monospace;
+
+  /* Scale (authored at 1280×720 slide size) */
+  --text-eyebrow: 10.5px;   /* mono, uppercase, +0.06em */
+  --text-footer: 9.5px;     /* mono, uppercase */
+  --text-label: 11px;       /* mono labels with ■ */
+  --text-body: 15px;        /* gray body copy */
+  --text-feature: 20px;     /* bold feature titles */
+  --text-headline: 46px;    /* slide headline, 500–600, 1.1 */
+  --text-quote: 34px;       /* quote body */
+  --text-stat: 96px;        /* giant numerals, 600, 0.95 */
+  --track-mono: 0.05em;
+  --track-tight: -0.02em;
+}

@@ -1,0 +1,343 @@
+{
+  "body": [
+    {
+      "contents": {
+        "type": "text",
+        "value": {
+          "string": "ERROR: Floating comments only work in newer nTop versions."
+        }
+      },
+      "isFloatingComment": true,
+      "metadata": {
+        "description": "Chain link from field math: a block-for-line port of Inigo Quilez's sdLink (iquilezles.org/articles/distfunctions):\nq = vec3(p.x, max(abs(p.y)-le, 0), p.z)\nd = length(vec2(length(q.xy)-r1, q.z)) - r2\nEach variable is named after the GLSL expression it computes. Link runs along Y, lies in XY."
+      },
+      "name": "Floating Comment_0",
+      "type": "text",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "vector_field_from_components<real_field,real_field,real_field>",
+        "id": "inst101",
+        "inputs": [
+          {
+            "type": "real_field",
+            "value": {
+              "expression": "x",
+              "units": {
+                "length": 1
+              }
+            }
+          },
+          {
+            "type": "real_field",
+            "value": {
+              "expression": "y",
+              "units": {
+                "length": 1
+              }
+            }
+          },
+          {
+            "type": "real_field",
+            "value": {
+              "expression": "z",
+              "units": {
+                "length": 1
+              }
+            }
+          }
+        ],
+        "name": "Vector Field_0",
+        "type": "vector_field"
+      },
+      "id": "inst102",
+      "metadata": {
+        "description": "Position field (x, y, z) in mm. Swizzles come from its properties: .x/.y/.z, .xy, length."
+      },
+      "name": "p",
+      "type": "vector_field",
+      "variable": true
+    },
+    {
+      "contents": {
+        "type": "real",
+        "value": {
+          "isFinite": true,
+          "units": {
+            "length": 1
+          },
+          "val": 0.01
+        }
+      },
+      "id": "inst113",
+      "metadata": {
+        "description": "Half-length of the straight segment along Y."
+      },
+      "name": "le",
+      "type": "real",
+      "variable": true
+    },
+    {
+      "contents": {
+        "type": "real",
+        "value": {
+          "isFinite": true,
+          "units": {
+            "length": 1
+          },
+          "val": 0.008
+        }
+      },
+      "id": "inst115",
+      "metadata": {
+        "description": "Centerline radius of the link's rounded ends."
+      },
+      "name": "r1",
+      "type": "real",
+      "variable": true
+    },
+    {
+      "contents": {
+        "type": "real",
+        "value": {
+          "isFinite": true,
+          "units": {
+            "length": 1
+          },
+          "val": 0.0025
+        }
+      },
+      "id": "inst117",
+      "metadata": {
+        "description": "Wire (tube) radius."
+      },
+      "name": "r2",
+      "type": "real",
+      "variable": true
+    },
+    {
+      "contents": {
+        "type": "real",
+        "value": {
+          "isFinite": true,
+          "units": {
+            "length": 1
+          },
+          "val": 0.0
+        }
+      },
+      "id": "inst119",
+      "metadata": {
+        "description": "The 0.0 in max(..., 0.0). Field inputs refuse a literal from the console, so it's wired from a 0 mm scalar."
+      },
+      "name": "Zero",
+      "type": "real",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "max<real_field,real_field>",
+        "id": "inst111",
+        "inputs": [
+          {
+            "func": "subtract<real_field,real_field>",
+            "id": "inst110",
+            "inputs": [
+              {
+                "func": "abs<real_field>",
+                "id": "inst109",
+                "inputs": [
+                  {
+                    "props": [
+                      "y"
+                    ],
+                    "ref": {
+                      "id": "inst102"
+                    }
+                  }
+                ],
+                "name": "result_0",
+                "type": "real_field"
+              },
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst113"
+                }
+              }
+            ],
+            "name": "result_1",
+            "type": "real_field"
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst119"
+            }
+          }
+        ],
+        "name": "result_2",
+        "type": "real_field"
+      },
+      "id": "inst121",
+      "metadata": {
+        "description": "max(abs(p.y) - le, 0): stretches the torus by clamping |y| over the straight segment."
+      },
+      "name": "q.y",
+      "type": "real_field",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "vector_field_2d_from_components<real_field,real_field>[5.31.0]",
+        "id": "inst112",
+        "inputs": [
+          {
+            "props": [
+              "x"
+            ],
+            "ref": {
+              "id": "inst102"
+            }
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst121"
+            }
+          }
+        ],
+        "name": "2D Vector Field_0",
+        "type": "vector_field_2d"
+      },
+      "id": "inst138",
+      "metadata": {
+        "description": "vec2(p.x, q.y). Its length property is length(q.xy)."
+      },
+      "name": "q.xy",
+      "type": "vector_field_2d",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "subtract<real_field,real_field>",
+        "id": "inst122",
+        "inputs": [
+          {
+            "props": [
+              "length"
+            ],
+            "ref": {
+              "id": "inst138"
+            }
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst115"
+            }
+          }
+        ],
+        "name": "result_3",
+        "type": "real_field"
+      },
+      "id": "inst123",
+      "metadata": {
+        "description": "length(q.xy) - r1: signed distance to the centerline in the link's plane."
+      },
+      "name": "d_xy",
+      "type": "real_field",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "vector_field_2d_from_components<real_field,real_field>[5.31.0]",
+        "id": "inst124",
+        "inputs": [
+          {
+            "props": [],
+            "ref": {
+              "id": "inst123"
+            }
+          },
+          {
+            "props": [
+              "z"
+            ],
+            "ref": {
+              "id": "inst102"
+            }
+          }
+        ],
+        "name": "2D Vector Field_1",
+        "type": "vector_field_2d"
+      },
+      "id": "inst139",
+      "metadata": {
+        "description": "Its length property is the distance to the centerline in 3D."
+      },
+      "name": "vec2(d_xy, p.z)",
+      "type": "vector_field_2d",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "subtract<real_field,real_field>",
+        "id": "inst125",
+        "inputs": [
+          {
+            "props": [
+              "length"
+            ],
+            "ref": {
+              "id": "inst139"
+            }
+          },
+          {
+            "props": [],
+            "ref": {
+              "id": "inst117"
+            }
+          }
+        ],
+        "name": "result_4",
+        "type": "real_field"
+      },
+      "id": "inst126",
+      "metadata": {
+        "description": "length(vec2(d_xy, p.z)) - r2: the finished SDF, verified against the GLSL at 7 points."
+      },
+      "name": "Link Field",
+      "type": "real_field",
+      "variable": true
+    },
+    {
+      "contents": {
+        "props": [
+          "body"
+        ],
+        "ref": {
+          "id": "inst126"
+        }
+      },
+      "id": "inst127",
+      "metadata": {
+        "description": "Implicit body from Link Field's body property (no conversion block needed)."
+      },
+      "name": "Chain Link",
+      "type": "implicit",
+      "variable": true
+    }
+  ],
+  "description": "",
+  "displayname": "sdf_chain_link",
+  "inputs": [],
+  "name": "user_func_2bf989ab_c07a_47b0_8178_fa32a34a47ea",
+  "namespaces": [],
+  "version": [
+    1,
+    0,
+    0
+  ]
+}

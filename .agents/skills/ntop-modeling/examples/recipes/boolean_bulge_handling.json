@@ -1,0 +1,577 @@
+{
+  "body": [
+    {
+      "contents": {
+        "func": "box<point,real,real,real>",
+        "id": "inst105",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.03
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          }
+        ],
+        "name": "Box_0",
+        "type": "box"
+      },
+      "id": "inst114",
+      "name": "A1",
+      "type": "box",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "box<point,real,real,real>",
+        "id": "inst110",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.03
+            }
+          }
+        ],
+        "name": "Box_1",
+        "type": "box"
+      },
+      "id": "inst115",
+      "name": "B1",
+      "type": "box",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "boolean_union<blend_enum,real_field,list<implicit>>[5.44.0]",
+        "id": "inst119",
+        "inputs": [
+          {
+            "type": "blend_enum",
+            "value": {
+              "enum": 0
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.005
+            }
+          },
+          {
+            "func": "core.list<implicit>",
+            "id": "inst118",
+            "inputs": [
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst114"
+                }
+              },
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst115"
+                }
+              }
+            ],
+            "name": "Implicit Body List_0",
+            "type": "list<implicit>"
+          }
+        ],
+        "name": "Implicit Body_0",
+        "type": "implicit"
+      },
+      "id": "inst121",
+      "metadata": {
+        "description": "$markdown-enabled$Naively blended, the bulge happens all around"
+      },
+      "name": "BAD",
+      "type": "implicit",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "plane_from_normal<point,vector>[1.1.0]",
+        "id": "inst124",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "vector",
+            "value": {
+              "units": {},
+              "value": [
+                {
+                  "isFinite": true,
+                  "val": 0.0
+                },
+                {
+                  "isFinite": true,
+                  "val": 1.0
+                },
+                {
+                  "isFinite": true,
+                  "val": 0.0
+                }
+              ]
+            }
+          }
+        ],
+        "name": "Plane_0",
+        "type": "plane"
+      },
+      "id": "inst126",
+      "name": "Plane_1",
+      "type": "plane",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "thicken_implicit<implicit,real_field>",
+        "id": "inst130",
+        "inputs": [
+          {
+            "props": [],
+            "ref": {
+              "id": "inst126"
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          }
+        ],
+        "name": "Implicit Body_1",
+        "type": "implicit"
+      },
+      "id": "inst132",
+      "metadata": {
+        "description": "$markdown-enabled$Infinite trimming tool for the front and back faces."
+      },
+      "name": "Slab",
+      "type": "implicit",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "boolean_intersect<blend_enum,real_field,list<implicit>>[5.44.0]",
+        "id": "inst136",
+        "inputs": [
+          {
+            "type": "blend_enum",
+            "value": {
+              "enum": 0
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.0
+            }
+          },
+          {
+            "func": "core.list<implicit>",
+            "id": "inst135",
+            "inputs": [
+              {
+                "func": "boolean_union<blend_enum,real_field,list<implicit>>[5.44.0]",
+                "id": "inst140",
+                "inputs": [
+                  {
+                    "type": "blend_enum",
+                    "value": {
+                      "enum": 0
+                    }
+                  },
+                  {
+                    "type": "real",
+                    "value": {
+                      "isFinite": true,
+                      "units": {
+                        "length": 1
+                      },
+                      "val": 0.005
+                    }
+                  },
+                  {
+                    "func": "core.list<implicit>",
+                    "id": "inst139",
+                    "inputs": [
+                      {
+                        "props": [],
+                        "ref": {
+                          "id": "inst114"
+                        }
+                      },
+                      {
+                        "props": [],
+                        "ref": {
+                          "id": "inst115"
+                        }
+                      }
+                    ],
+                    "name": "Implicit Body List_2",
+                    "type": "list<implicit>"
+                  }
+                ],
+                "name": "Implicit Body_3",
+                "type": "implicit"
+              },
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst132"
+                }
+              }
+            ],
+            "name": "Implicit Body List_1",
+            "type": "list<implicit>"
+          }
+        ],
+        "name": "Implicit Body_2",
+        "type": "implicit"
+      },
+      "id": "inst141",
+      "metadata": {
+        "description": "$markdown-enabled$This one is better because it trims off the \"bulges\" to the desired final faces. However it does a coincident rounded boolean interesection which can distort the field."
+      },
+      "name": "BETTER",
+      "type": "implicit",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "box<point,real,real,real>",
+        "id": "inst155",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.03
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.1
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          }
+        ],
+        "name": "Box_2",
+        "type": "box"
+      },
+      "id": "inst156",
+      "name": "A2",
+      "type": "box",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "box<point,real,real,real>",
+        "id": "inst161",
+        "inputs": [
+          {
+            "type": "point",
+            "value": [
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              },
+              {
+                "isFinite": true,
+                "val": 0.0
+              }
+            ]
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.01
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.1
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.03
+            }
+          }
+        ],
+        "name": "Box_3",
+        "type": "box"
+      },
+      "id": "inst162",
+      "name": "B2",
+      "type": "box",
+      "variable": true
+    },
+    {
+      "contents": {
+        "func": "boolean_intersect<blend_enum,real_field,list<implicit>>[5.44.0]",
+        "id": "inst149",
+        "inputs": [
+          {
+            "type": "blend_enum",
+            "value": {
+              "enum": 0
+            }
+          },
+          {
+            "type": "real",
+            "value": {
+              "isFinite": true,
+              "units": {
+                "length": 1
+              },
+              "val": 0.0
+            }
+          },
+          {
+            "func": "core.list<implicit>",
+            "id": "inst148",
+            "inputs": [
+              {
+                "func": "boolean_union<blend_enum,real_field,list<implicit>>[5.44.0]",
+                "id": "inst147",
+                "inputs": [
+                  {
+                    "type": "blend_enum",
+                    "value": {
+                      "enum": 0
+                    }
+                  },
+                  {
+                    "type": "real",
+                    "value": {
+                      "isFinite": true,
+                      "units": {
+                        "length": 1
+                      },
+                      "val": 0.005
+                    }
+                  },
+                  {
+                    "func": "core.list<implicit>",
+                    "id": "inst146",
+                    "inputs": [
+                      {
+                        "props": [],
+                        "ref": {
+                          "id": "inst156"
+                        }
+                      },
+                      {
+                        "props": [],
+                        "ref": {
+                          "id": "inst162"
+                        }
+                      }
+                    ],
+                    "name": "Implicit Body List_3",
+                    "type": "list<implicit>"
+                  }
+                ],
+                "name": "Implicit Body_4",
+                "type": "implicit"
+              },
+              {
+                "props": [],
+                "ref": {
+                  "id": "inst132"
+                }
+              }
+            ],
+            "name": "Implicit Body List_4",
+            "type": "list<implicit>"
+          }
+        ],
+        "name": "Implicit Body_5",
+        "type": "implicit"
+      },
+      "id": "inst150",
+      "metadata": {
+        "description": "$markdown-enabled$This one is best because the input bodies are also \"overbuilt\" then \"trimmed\" which is good. This prevents field distortion from coincident face trimming."
+      },
+      "name": "BEST",
+      "type": "implicit",
+      "variable": true
+    }
+  ],
+  "description": "$markdown-enabled$This example shows how to handle the \"bulges\" that happen with boolean unions when faces are near each other. The desired shape is a \"plus\" sign with fillets between the arms but not bulging out on the front and back faces.",
+  "displayname": "boolean_bulge_handling",
+  "inputs": [],
+  "name": "user_func_8b61efc7_e515_4b79_8f20_a6404f4bd600",
+  "namespaces": [],
+  "version": [
+    1,
+    0,
+    0
+  ]
+}
