@@ -1,0 +1,18 @@
+{
+ "embedded": [
+  "sonar-dome.implicit",
+  "bilge-keels.implicit",
+  "skeg.implicit",
+  "shaft-lines.implicit",
+  "propellers.implicit",
+  "rudders.implicit",
+  "gun.implicit",
+  "launchers.implicit",
+  "radar-arrays.implicit",
+  "mast-sensors.implicit",
+  "weapons-and-directors.implicit",
+  "anchors-and-boats.implicit"
+ ],
+ "bytes": 13515259,
+ "sha256": "14f18b9a5380e26ec49db16678e4b5e63611873e12673867fa1288f97d465a99"
+}

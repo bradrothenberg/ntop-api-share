@@ -1,0 +1,120 @@
+{
+  "stages": [
+    {
+      "trim_degrees": [
+        0,
+        0
+      ],
+      "values": {
+        "VALUE forward x": 14.134063085570755,
+        "VALUE quarter x": 55.12714466981546,
+        "VALUE aft x": -2.1229615285630965,
+        "VALUE forward y": -7.508020230873999,
+        "VALUE quarter y": 11.970149670755776,
+        "VALUE aft y": 8.325438985440384,
+        "VALUE forward z": -39.560244981397844,
+        "VALUE quarter z": -17.115057562835492,
+        "VALUE aft z": 19.198423371282484
+      },
+      "units": {
+        "VALUE forward x": "in",
+        "VALUE quarter x": "in",
+        "VALUE aft x": "in",
+        "VALUE forward y": "in",
+        "VALUE quarter y": "in",
+        "VALUE aft y": "in",
+        "VALUE forward z": "in",
+        "VALUE quarter z": "in",
+        "VALUE aft z": "in"
+      }
+    },
+    {
+      "trim_degrees": [
+        10,
+        0
+      ],
+      "values": {
+        "VALUE forward x": 15.035804689278837,
+        "VALUE quarter x": 53.52005129441007,
+        "VALUE aft x": -2.1229615285630965,
+        "VALUE forward y": -5.764467253005978,
+        "VALUE quarter y": 11.80235015770303,
+        "VALUE aft y": 8.325438985440384,
+        "VALUE forward z": -38.57843634521114,
+        "VALUE quarter z": -17.04992960163174,
+        "VALUE aft z": 19.198423371282484
+      },
+      "units": {
+        "VALUE forward x": "in",
+        "VALUE quarter x": "in",
+        "VALUE aft x": "in",
+        "VALUE forward y": "in",
+        "VALUE quarter y": "in",
+        "VALUE aft y": "in",
+        "VALUE forward z": "in",
+        "VALUE quarter z": "in",
+        "VALUE aft z": "in"
+      }
+    },
+    {
+      "trim_degrees": [
+        10,
+        -10
+      ],
+      "values": {
+        "VALUE forward x": 15.035804689278837,
+        "VALUE quarter x": 55.12714466981544,
+        "VALUE aft x": -3.3137684483810084,
+        "VALUE forward y": -5.764467253005978,
+        "VALUE quarter y": 11.970149670755774,
+        "VALUE aft y": 9.885917689621973,
+        "VALUE forward z": -38.57843634521114,
+        "VALUE quarter z": -17.115057562835492,
+        "VALUE aft z": 20.180232007469193
+      },
+      "units": {
+        "VALUE forward x": "in",
+        "VALUE quarter x": "in",
+        "VALUE aft x": "in",
+        "VALUE forward y": "in",
+        "VALUE quarter y": "in",
+        "VALUE aft y": "in",
+        "VALUE forward z": "in",
+        "VALUE quarter z": "in",
+        "VALUE aft z": "in"
+      }
+    },
+    {
+      "trim_degrees": [
+        0,
+        -10
+      ],
+      "values": {
+        "VALUE forward x": 14.134063085570755,
+        "VALUE quarter x": 56.73896076538423,
+        "VALUE aft x": -3.3137684483810084,
+        "VALUE forward y": -7.508020230873999,
+        "VALUE quarter y": 12.08396824532948,
+        "VALUE aft y": 9.885917689621973,
+        "VALUE forward z": -39.560244981397844,
+        "VALUE quarter z": -17.04992960163176,
+        "VALUE aft z": 20.180232007469193
+      },
+      "units": {
+        "VALUE forward x": "in",
+        "VALUE quarter x": "in",
+        "VALUE aft x": "in",
+        "VALUE forward y": "in",
+        "VALUE quarter y": "in",
+        "VALUE aft y": "in",
+        "VALUE forward z": "in",
+        "VALUE quarter z": "in",
+        "VALUE aft z": "in"
+      }
+    }
+  ],
+  "success": true,
+  "seconds": 3.267085199997382,
+  "maximum_native_coordinate_error_mm": 2.2737367544323206e-13,
+  "verified_independent_endpoint_controls": true
+}

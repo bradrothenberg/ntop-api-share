@@ -1,47 +1,51 @@
-# Marine loop screw and separate aft cap
+# Marine screw with ogive and splined drive
 
-## Later revision: Marine R5 (noted 23 December 2026)
+This recorded native study measures 3046.585 mm swept diameter. The authored reference scale is 3048 mm. It is a custom ship-scale mating concept, not a released vessel or gearbox interface.
 
-Revision R5 is later than the study recorded below. It keeps the physical leading-edge identity through the complete return loop, adds independent forward and aft root twist trims, finishes the aft seating shoulder with a cut after the blade and barrel blend, and has a separate ogive cover and a custom splined drive cartridge.
+Three copies of one continuous native Sweep along Two Rails form the return loops. The guides and foil are cubic curves. The NACA 66-derived CST section has 14% thickness and 2% camber. The outer return has no joined sweep ends or radial clipping.
 
-The R5 native notebook is about 119 MB, which is too large for this repository. Download it from the [community package](https://github.com/nTopology/Utilities-community/tree/main/packages/bradrothenberg/marine-return-loop-propeller-r5). Its recorded native build is 6.1.0-rc 42926. Its saved-graph orientation check covers seven trim cases with 121 stations each. The drive is a custom nominal interface. Marine performance and production fit are not qualified by these geometry checks.
+The barrel is 914.4 mm in diameter and 2072.64 mm long. The forward and aft root chords have the same 59.48 degree baseline projected inclination. Edit **Forward root twist trim** and **Aft root twist trim** in the native graph. Both start at zero degrees. Quintic weights blend these changes smoothly along the rail and rotate the starting profile consistently. The sampled trim checks cover -10 to +10 degrees.
 
-The `marine_prop` recipe, evidence and report in this demo still describe the earlier revision.
+R5 retains the same physical leading-edge coordinate through the complete return. It does not negate the aft chord direction. The declared rotation is counterclockwise viewed from aft, with relative axial inflow toward +Z. The three inspected inner edges have no pointed fold. The final propeller mesh has 818,332 triangles and is one watertight component. No component filtering is required for this revision.
 
-## Earlier revision
 
-This is a recorded native geometry study for a nominal 3.048 m screw. It is not a released vessel or gearbox interface.
+## Flush aft seating shoulder
 
-Three identical loops use one uninterrupted native Sweep along Two Rails, repeated at 120 degrees. Smooth cubic guides control chord and section rotation. The closed spline profile is a NACA 66-derived CST section with 14% thickness and 2% camber. The outer return has no joined sweep ends or radial clipping.
+R5 removes the root-blend protrusion with a native annular finishing cut after the smooth union. The seat remains at z = 976.32 mm. The locating spigot retains its 434.2 mm nominal radius. The tool is confined to the 122 mm seating band and a 506 mm outer radius. The 14.441 mm former bump is removed; maximum measured mesh rise above the seat is 0.008491 mm. All 72 native circumference checks pass. The eight hardware export hashes are unchanged. See [the shoulder audit](evidence/marine_prop_r5_shoulder_validation.json).
 
-The fuller revision uses a 914.4 mm barrel diameter and a 1463.04 mm barrel length. Both complete root sections lie inside the barrel. These proportions are authored choices guided by the civilian Sharrow product photograph. They do not establish strength, efficiency, or acoustic performance.
+## Separate mechanical parts
 
-The separate aft cover has:
+- An 850 mm tangent-ogive cover with a 20 mm normal wall and a 60 mm locating skirt.
+- Eight recessed radial M16 screw envelopes for the cover. Their heads remain inside the barrel cylinder.
+- A custom 24-tooth internal spline cartridge, with 288 mm pitch diameter, 30 degree pressure angle, and 600 mm engagement.
+- Four outer cartridge keys and matching barrel pockets for torque transfer.
+- A matching reference shaft with a forward thrust shoulder.
+- An aft thrust washer, castellated retaining nut, and transverse lock bolt for axial retention.
 
-- Eight M24 x 3 x 70 socket-head screws on a 762 mm bolt circle.
-- A 24 mm flange, 26 mm clearance holes, and authored 50 x 26 x 5 mm washers.
-- A 12 mm locating lip with 1 mm radial clearance.
-- 41 mm nominal screw engagement in 50 mm deep sockets.
-- A hollow dome with a nominal 20 mm wall.
+The cover screws retain the fairing separately from the propeller thrust load. The spline clearance is a measured nominal 0.496 to 0.638 mm at the sampled profile vertices. This is not an ISO or DIN fit designation. The tooth flanks use a sampled involute construction with an authored truncated addendum.
 
-The screws retain the cover only. The internally splined drive cartridge and positive axial propeller retainer remain pending a selected shaft drawing. Thread flanks, preload, locking, sealing, material pairing, and safe shaft speed are not qualified.
+All nine part exports are single watertight meshes with consistent winding and positive volume. Native geometry and mesh checks do not establish load capacity, fatigue life, balance, corrosion resistance, preload, sealing, hydrodynamic efficiency, cavitation margin, or quiet operation. Thread helices and manufacturing tolerances remain to be released against a vessel shaft drawing.
 
-The recorded mesh uses native Adaptive Tetrahedral Meshing with Remesh enabled, followed by Sharpen Mesh. Any detached-fragment removal requires a measured distance bound and unchanged retained vertices. See the adjacent evidence files. Host spline derivative checks do not prove global curvature continuity of the complete implicit union.
-
-Prepare the complete saved graph with:
+## Reproduce
 
 ```powershell
 uv run --locked python demos/propellers/scripts/replay.py --case marine_prop
 ```
 
-The recipe exports the screw, cap, and one screw and washer reference. Native evaluation needs the licensed build. The public package contains recorded nTop views and dimensions; large native caches and STL files stay in local output.
+The saved graph includes the root controls, smooth sweep, complete mechanism, and nine STL exports. Run the generated import script in an empty task-owned licensed nTop notebook. Public path preparation and graph checks run offline. Large native caches and STL files are generated in ignored local output.
 
-Sources:
+The report includes nine native views, including matched shoulder close-ups, plus a labeled PyVista edge diagnostic of the exported native mesh. The 121-station saved-graph regression and seven trim settings have no reversed leading-edge stations. All 28 native inside/outside section probes passed. See [the gallery](reports/index.html#marine_prop) and [measurements](evidence/marine_prop_validation.json).
 
-- [User-supplied article with the civilian Sharrow photo](https://boattest.com/article/us-navy-modernizes-torpedoes-sharrow-prop-design).
-- [Sharrow Marine product photograph](https://www.sharrowmarine.com/).
-- [ITTC Propulsor Committee, DTMB 4119 dimensions and section ordinates](https://ittc.info/media/2388/report-of-the-propulsor-committee.pdf).
-- [ISO 4762 socket-head dimensions](https://torqbolt.com/iso-4762-socket-head-cap-screws-dimensions-standards-specifications).
-- [SOLAS splined-hub assembly reference](https://www.solas.com/proimages/download/RBX_203.pdf).
+## Sources and assumptions
 
-The public package excludes the reference photographs. Their proportions are not manufacturing dimensions for this study.
+- [Sharrow Marine](https://www.sharrowmarine.com/) supplies visual proportion context, not recovered proprietary dimensions.
+- [ITTC Propulsor Committee](https://ittc.info/media/2388/report-of-the-propulsor-committee.pdf) supplies the initial benchmark and normalized section context.
+- [NASA nose-cone geometry](https://www.nasa.gov/wp-content/uploads/2016/02/sl_video_instruction_book.pdf) supplies the tangent-ogive construction.
+- [KHK gear geometry](https://khkgears.net/gear-knowledge/gear-technical-reference/calculation-gear-dimensions/) supplies involute construction principles.
+- [SOLAS installation drawing](https://www.solas.com/proimages/download/RBX_203.pdf) supplies a conventional separation of spline drive and axial retention. It does not define this custom ship-scale fit.
+
+The public package excludes supplied reference photographs. All new dimensions, spline details, fastener envelopes, and loop laws are authored choices.
+
+## Native notebook
+
+The R5 native notebook is about 119 MB, which is too large for this repository. Download it from the [community package](https://github.com/nTopology/Utilities-community/tree/main/packages/bradrothenberg/marine-return-loop-propeller-r5). The recipe in inputs/marine_prop.json is the saved graph of that notebook.

@@ -1,0 +1,420 @@
+{
+ "sonar-dome": {
+  "system": "appendages",
+  "parts": 2,
+  "definitions": 2,
+  "bytes": 449609,
+  "seconds": 11.8,
+  "lo": [
+   -1.4199999570846558,
+   -4.699999809265137,
+   -2.22
+  ],
+  "hi": [
+   26.696273570824182,
+   4.699999809265137,
+   6.5
+  ],
+  "names": [
+   "Sonar dome",
+   "Sonar dome window"
+  ]
+ },
+ "bilge-keels": {
+  "system": "appendages",
+  "parts": 118,
+  "definitions": 43,
+  "bytes": 2747637,
+  "seconds": 22.0,
+  "lo": [
+   61.95000076293945,
+   -10.7421875,
+   0.8161062854239844
+  ],
+  "hi": [
+   110.05,
+   10.509302139282227,
+   2.9296875
+  ],
+  "names": [
+   "Bilge keel diaphragm",
+   "Bilge keel ground bar, lower, length 1",
+   "Bilge keel ground bar, lower, length 2",
+   "Bilge keel ground bar, lower, length 3",
+   "Bilge keel ground bar, lower, length 4",
+   "Bilge keel ground bar, lower, length 5",
+   "Bilge keel ground bar, lower, length 6",
+   "Bilge keel ground bar, lower, length 7",
+   "Bilge keel ground bar, lower, length 8",
+   "Bilge keel ground bar, upper, length 1",
+   "Bilge keel ground bar, upper, length 2",
+   "Bilge keel ground bar, upper, length 3",
+   "Bilge keel ground bar, upper, length 4",
+   "Bilge keel ground bar, upper, length 5",
+   "Bilge keel ground bar, upper, length 6",
+   "Bilge keel ground bar, upper, length 7",
+   "Bilge keel ground bar, upper, length 8",
+   "Bilge keel plate, lower, length 1",
+   "Bilge keel plate, lower, length 2",
+   "Bilge keel plate, lower, length 3",
+   "Bilge keel plate, lower, length 4",
+   "Bilge keel plate, lower, length 5",
+   "Bilge keel plate, lower, length 6",
+   "Bilge keel plate, lower, length 7",
+   "Bilge keel plate, lower, length 8",
+   "Bilge keel plate, upper, length 1",
+   "Bilge keel plate, upper, length 2",
+   "Bilge keel plate, upper, length 3",
+   "Bilge keel plate, upper, length 4",
+   "Bilge keel plate, upper, length 5",
+   "Bilge keel plate, upper, length 6",
+   "Bilge keel plate, upper, length 7",
+   "Bilge keel plate, upper, length 8",
+   "Bilge keel run-out bar, aft",
+   "Bilge keel run-out bar, forward",
+   "Bilge keel tip bar, length 1",
+   "Bilge keel tip bar, length 2",
+   "Bilge keel tip bar, length 3",
+   "Bilge keel tip bar, length 4",
+   "Bilge keel tip bar, length 5",
+   "Bilge keel tip bar, length 6",
+   "Bilge keel tip bar, length 7",
+   "Bilge keel tip bar, length 8"
+  ]
+ },
+ "skeg": {
+  "system": "appendages",
+  "parts": 22,
+  "definitions": 19,
+  "bytes": 377342,
+  "seconds": 1.9,
+  "lo": [
+   120.05000305175781,
+   -0.3814759850502014,
+   0.8980875015258789
+  ],
+  "hi": [
+   150.05,
+   0.3799999952316284,
+   4.0283203125
+  ],
+  "names": [
+   "Skeg bottom bar, length 1",
+   "Skeg bottom bar, length 2",
+   "Skeg bottom bar, length 3",
+   "Skeg end plate",
+   "Skeg floor, frame 51",
+   "Skeg floor, frame 52",
+   "Skeg floor, frame 53",
+   "Skeg floor, frame 54",
+   "Skeg floor, frame 55",
+   "Skeg floor, frame 56",
+   "Skeg floor, frame 57",
+   "Skeg floor, frame 58",
+   "Skeg floor, frame 59",
+   "Skeg floor, frame 60",
+   "Skeg floor, frame 61",
+   "Skeg floor, frame 62",
+   "Skeg side plate, length 1",
+   "Skeg side plate, length 2",
+   "Skeg side plate, length 3"
+  ]
+ },
+ "shaft-lines": {
+  "system": "appendages",
+  "parts": 94,
+  "definitions": 21,
+  "bytes": 357032,
+  "seconds": 6.7,
+  "lo": [
+   120.0,
+   -8.0,
+   -0.5
+  ],
+  "hi": [
+   170.0,
+   8.0,
+   8.0
+  ],
+  "names": [
+   "Intermediate strut arm",
+   "Intermediate strut barrel",
+   "Intermediate strut palm",
+   "Main strut arm, inboard",
+   "Main strut arm, outboard",
+   "Main strut barrel",
+   "Main strut palm, inboard",
+   "Main strut palm, outboard",
+   "Propeller shaft, intermediate length",
+   "Propeller shaft, tail length",
+   "Rope guard",
+   "Shaft coupling cover",
+   "Shaft coupling nut M56",
+   "Shaft fairwater 1040",
+   "Shaft fairwater 960",
+   "Stern tube bossing",
+   "Stern tube fairwater",
+   "Strut bearing 560 x 1400",
+   "Strut bearing 560 x 1800",
+   "Strut bearing keeper ring 660",
+   "Strut bearing keeper ring 700"
+  ]
+ },
+ "propellers": {
+  "system": "appendages",
+  "parts": 74,
+  "definitions": 4,
+  "bytes": 132041,
+  "seconds": 1.3,
+  "lo": [
+   158.0,
+   -9.0,
+   -2.5
+  ],
+  "hi": [
+   168.0,
+   9.0,
+   5.5
+  ],
+  "names": [
+   "Blade bolt M72 x 190",
+   "Propeller blade",
+   "Propeller hub",
+   "Propeller hub cone"
+  ]
+ },
+ "rudders": {
+  "system": "appendages",
+  "parts": 54,
+  "definitions": 26,
+  "bytes": 330869,
+  "seconds": 1.9,
+  "lo": [
+   167.115234375,
+   -5.878523349761963,
+   0.4614522457122803
+  ],
+  "hi": [
+   171.71609497070312,
+   5.599294185638428,
+   9.690022468566895
+  ],
+  "names": [
+   "Rudder bottom plate",
+   "Rudder headbox",
+   "Rudder horizontal web, level 1, bay 1",
+   "Rudder horizontal web, level 1, bay 2",
+   "Rudder horizontal web, level 1, bay 3",
+   "Rudder horizontal web, level 1, bay 4",
+   "Rudder horizontal web, level 2, bay 1",
+   "Rudder horizontal web, level 2, bay 2",
+   "Rudder horizontal web, level 2, bay 3",
+   "Rudder horizontal web, level 2, bay 4",
+   "Rudder horizontal web, level 3, bay 1",
+   "Rudder horizontal web, level 3, bay 2",
+   "Rudder horizontal web, level 3, bay 3",
+   "Rudder horizontal web, level 3, bay 4",
+   "Rudder neck bearing",
+   "Rudder nose bar",
+   "Rudder side plate",
+   "Rudder stock",
+   "Rudder stock hub",
+   "Rudder stock retaining plate",
+   "Rudder top plate",
+   "Rudder trailing edge bar",
+   "Rudder trunk",
+   "Rudder vertical web 1",
+   "Rudder vertical web 2",
+   "Rudder vertical web 3"
+  ]
+ },
+ "gun": {
+  "system": "combat",
+  "parts": 29,
+  "definitions": 6,
+  "bytes": 320595,
+  "seconds": 2.3,
+  "lo": [
+   19.40100860595703,
+   -1.7899999618530273,
+   14.738618850708008
+  ],
+  "hi": [
+   29.459999084472656,
+   1.7899999618530273,
+   17.68706512451172
+  ],
+  "names": [
+   "Gun barrel",
+   "Gun cradle",
+   "Gun mount base ring",
+   "Gun mount carriage",
+   "Gun mount hold-down bolt",
+   "Gun shield"
+  ]
+ },
+ "launchers": {
+  "system": "combat",
+  "parts": 130,
+  "definitions": 10,
+  "bytes": 1650744,
+  "seconds": 3.8,
+  "lo": [
+   34.11800003051758,
+   -2.7320010662078857,
+   14.6026611328125
+  ],
+  "hi": [
+   98.38200082778933,
+   2.7320010662078857,
+   15.003999710083008
+  ],
+  "names": [
+   "Launcher cell hatch",
+   "Launcher coaming aft plate forward launcher",
+   "Launcher coaming cap forward launcher",
+   "Launcher coaming cap midships launcher",
+   "Launcher coaming end plate midships launcher",
+   "Launcher coaming forward plate forward launcher",
+   "Launcher coaming side plate forward launcher",
+   "Launcher coaming side plate midships launcher",
+   "Launcher deck face plate",
+   "Launcher uptake hatch"
+  ]
+ },
+ "radar-arrays": {
+  "system": "combat",
+  "parts": 28,
+  "definitions": 6,
+  "bytes": 318599,
+  "seconds": 0.8,
+  "lo": [
+   45.241432189941406,
+   -8.629107449043095,
+   20.93314552307129
+  ],
+  "hi": [
+   65.2585678100586,
+   8.629107449043095,
+   28.21212916550241
+  ],
+  "names": [
+   "Electronic warfare array face",
+   "Electronic warfare array frame",
+   "Radar array face",
+   "Radar array frame",
+   "X-band planar array face",
+   "X-band planar array frame"
+  ]
+ },
+ "mast-sensors": {
+  "system": "combat",
+  "parts": 44,
+  "definitions": 15,
+  "bytes": 357462,
+  "seconds": 0.9,
+  "lo": [
+   53.43308639526367,
+   -4.5,
+   29.106000900268555
+  ],
+  "hi": [
+   61.61397125566492,
+   4.5,
+   50.408
+  ],
+  "names": [
+   "Communication antenna array face",
+   "Communication antenna array frame",
+   "Mast X-band array face",
+   "Mast X-band array frame",
+   "Mast antenna platform 1650 x 1500",
+   "Mast antenna platform 2000 x 1700",
+   "Mast top pole",
+   "Mast top radar",
+   "Mast whip antenna",
+   "Navigation light",
+   "Navigation radar, 1.9 m scanner",
+   "Navigation radar, 2.4 m scanner",
+   "Satellite communication antenna pedestal",
+   "Satellite communication dome",
+   "Wind sensor"
+  ]
+ },
+ "weapons-and-directors": {
+  "system": "combat",
+  "parts": 68,
+  "definitions": 16,
+  "bytes": 412832,
+  "seconds": 1.3,
+  "lo": [
+   43.09000015258789,
+   -11.07153299938181,
+   16.257873612774755
+  ],
+  "hi": [
+   143.53375244140625,
+   11.07153299938181,
+   33.382086858662724
+  ],
+  "names": [
+   "Decoy launcher base",
+   "Decoy launcher platform",
+   "Decoy launcher tube",
+   "Decoy platform knee",
+   "Laser aperture window",
+   "Laser beam director",
+   "Laser weapon pedestal",
+   "Missile director dish",
+   "Missile director pedestal",
+   "Missile director yoke",
+   "Missile launcher 21-cell guide pack",
+   "Missile launcher pedestal",
+   "Missile launcher yoke",
+   "Small gun barrel",
+   "Small gun mount housing",
+   "Small gun mount pedestal"
+  ]
+ },
+ "anchors-and-boats": {
+  "system": "outfit",
+  "parts": 55,
+  "definitions": 22,
+  "bytes": 286760,
+  "seconds": 11.8,
+  "lo": [
+   -9.24008896251319,
+   -0.7839999794960022,
+   9.401121139526367
+  ],
+  "hi": [
+   87.81999969482422,
+   10.630000000000003,
+   20.634000000000004
+  ],
+  "names": [
+   "Boat cradle base plate 420 x 2300 x 20",
+   "Boat cradle bilge pad 300 x 90 x 20",
+   "Boat cradle brace 313 x 20 x 200",
+   "Boat cradle saddle plate",
+   "Boat davit base gusset",
+   "Boat davit base plate 1100 x 1100 x 40",
+   "Boat davit control box 300 x 200 x 600",
+   "Boat davit jib with winch",
+   "Boat davit pedestal with slewing ring",
+   "Boat davit seat side plate 10 x 1190 x 135",
+   "Boat davit seat side plate 1300 x 10 x 135",
+   "Boat davit seat top plate 1300 x 1300 x 15",
+   "Boat davit slewing motor 300 x 160",
+   "Davit fall and hook",
+   "Hawse buckler plate, half",
+   "Hawse pipe deck lip bar",
+   "Hawse pipe, stem",
+   "RIB 7 m collar",
+   "RIB 7 m console, engine and arch",
+   "RIB 7 m hull",
+   "Stem hawse lip bar",
+   "Stockless anchor 4500 kg"
+  ]
+ }
+}

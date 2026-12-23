@@ -1,0 +1,76 @@
+{
+  "source_notebook_sha256": "0059dbc98f27380ad798654af29242df71b8434b4c5957a762963b5d1077d948",
+  "renderer": "Native nTop 42926 --screenshot",
+  "views": [
+    {
+      "label": "root_before",
+      "image_sha256": "1a742f6be52e3bba02c1e6fb21d3e3024de55b12d6e341e685ff53c19f097585",
+      "notebook_sha256": "64af81e6369951037fd124fbc8441580763af03d0ea80747ce49590ee61eceac",
+      "source_unchanged": true
+    },
+    {
+      "label": "iso",
+      "image_sha256": "505d3a0ee54439f26af63f2093881d5897da61e061c91087a9faac88561246f9",
+      "notebook_sha256": "0059dbc98f27380ad798654af29242df71b8434b4c5957a762963b5d1077d948",
+      "source_unchanged": true
+    },
+    {
+      "label": "front",
+      "image_sha256": "868463fa147aeb7f722a4418573e2471101d8d372103da52a8171d616d8a6761",
+      "notebook_sha256": "5729514b625be549489763a9735ee47f6ccf7b8a37c0406fe90f1301bdcf211a",
+      "source_unchanged": true
+    },
+    {
+      "label": "side",
+      "image_sha256": "f1f79f684766e1893f143333c4b15c4a21b2eb07fe67a3854281eb6ab702547b",
+      "notebook_sha256": "4d0b6facf3d23eb77c9ed3835881b967814c099147b449a4d8b6b30015b343ba",
+      "source_unchanged": true
+    },
+    {
+      "label": "socket",
+      "image_sha256": "268a12a278d4465f822f0acab5234463758c789ee3e314c52df9755241128e07",
+      "notebook_sha256": "c165d32b0ac1394782697bdc02e92fb32bacbab7386dc8ae63369b8f06149e66",
+      "source_unchanged": true
+    },
+    {
+      "label": "root_after",
+      "image_sha256": "1a0beb357506436436a160c17d73fd5cd281fc4465fa922b32718ec5d633bbc8",
+      "notebook_sha256": "1fbb72f017b87e5a0b12af847031ec0f881543db146429586ddb0d09afaaf113",
+      "source_unchanged": true
+    },
+    {
+      "label": "root_cap",
+      "image_sha256": "af98a735e58d4d32c1ab9521d41d36e1b5f489fb22699a6b8e78c9c6631b590d",
+      "notebook_sha256": "592e582b8a12c189c19f795b7c135277a758d30e2e488a02aa76482172315b58",
+      "source_unchanged": true
+    },
+    {
+      "notebook_sha256": "20cc2f60c4aefabf6dd1b1064ae29aa1221506688b6a520df7156680f490e87d",
+      "seconds": 22.2541086,
+      "source_unchanged": true,
+      "image_sha256": "5291398b572a85c030c0f5cfdf0949bdfbae535bb2fe46d15a83182e9e1c5d21",
+      "exit_code": 0,
+      "label": "drive",
+      "provenance": "R4 native view reused: drive geometry unchanged"
+    },
+    {
+      "notebook_sha256": "875eae9fba28f4329ba82575022389d17ebee0420f8e9751c8e9b84adfe6325c",
+      "seconds": 20.3560706,
+      "source_unchanged": true,
+      "image_sha256": "e14d18491f9c51fbbe0194288548fe3c240ad87e4576f6f832a3e164b81baf6c",
+      "exit_code": 0,
+      "label": "retainer",
+      "provenance": "R4 native view reused: drive geometry unchanged"
+    },
+    {
+      "renderer": "PyVista diagnostic of the validated native STL with saved-guide edge overlays; not a native nTop screenshot",
+      "exit_code": 0,
+      "source_unchanged": true,
+      "source_mesh_sha256": "1d3ec1ece723d8ef67f8dbeed9bfe06c03e32572426f53f1799780b1e161c324",
+      "image_sha256": "f2cb5d8812bb4bb7209557219ba6f64222bec37b59b4fcfa9719320d75147576",
+      "overlay_radius_mm": 12,
+      "geometry_modified": false,
+      "label": "edges"
+    }
+  ]
+}

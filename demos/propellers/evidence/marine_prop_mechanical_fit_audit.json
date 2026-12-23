@@ -1,0 +1,21 @@
+{
+  "scope": "Authored profile geometry and nominal assembly stack. Not a tolerance-class or load-capacity verification.",
+  "male_profile_points": 528,
+  "female_profile_points": 528,
+  "all_male_vertices_inside_cavity": true,
+  "minimum_sampled_spline_clearance_mm": 0.495808349233689,
+  "maximum_sampled_spline_clearance_mm": 0.6382866769270436,
+  "cartridge_barrel_radial_clearance_mm": 1.0,
+  "key_side_clearance_mm": 1.0,
+  "key_end_clearance_mm": 2.0,
+  "minimum_ogive_spigot_radial_clearance_mm": 1.196092111550513,
+  "cover_head_minimum_cylinder_recess_mm": 1.718891719974863,
+  "shaft_spline_engagement_mm": 600.0,
+  "front_shoulder_cartridge_face_z_mm": -1071.3200000000002,
+  "cartridge_barrel_front_face_z_mm": -1036.3200000000002,
+  "cartridge_washer_contact_z_mm": 1036.3200000000002,
+  "washer_nut_contact_z_mm": 1076.3200000000002,
+  "nut_lock_bolt_center_z_mm": 1180.3200000000002,
+  "cross_bolt_radial_clearance_mm": 0.75,
+  "castellation_bolt_half_width_clearance_mm": 2.0
+}

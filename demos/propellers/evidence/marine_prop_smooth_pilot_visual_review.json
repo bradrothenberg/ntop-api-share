@@ -1,0 +1,9 @@
+{
+  "reviewed_views": [
+    "smooth_pilot_renders/smooth_pilot_visible_GPU_res3_cam0_ortho.png",
+    "smooth_pilot_renders/smooth_pilot_visible_GPU_res3_cam1_ortho.png",
+    "smooth_pilot_renders/smooth_pilot_visible_GPU_res3_cam2_ortho.png"
+  ],
+  "result": "Inner-edge peak absent in the three inspected native views. The root inclination remains steep and matched. Fine mesh and assembled views remain separate acceptance gates.",
+  "rejected_pilot": "ogive_pilot with an extra 337 degree frame revolution"
+}

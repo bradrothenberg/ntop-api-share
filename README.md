@@ -7,13 +7,13 @@ Each demo contains a local agent, scripts, native models, and an HTML report. No
 |---|---|
 | [Civil research aircraft](demos/civil-research-aircraft/README.md) | Revision G and H assemblies, the later Revision N skin layout, editable structural parts, and ten reports with recorded design and analysis limits. |
 | [KestrelSAT corner](demos/kestrelsat-corner/README.md) | One native CSG part, its original STEP reference, matched geometry views, and measured volume and surface checks. |
-| [Propellers](demos/propellers/README.md) | An eight-inch assembly, separate retained spinner, twenty native two-rail blade studies, the marine R5 record, and a CFD optimization plan. |
+| [Propellers](demos/propellers/README.md) | An eight-inch assembly, separate retained spinner, twenty native two-rail blade studies, the marine R5 screw with its recipe and evidence, and a CFD optimization plan. |
 | [Original inline-six](demos/i6/README.md) | An API recorder, slider-crank mechanism, cam motion, and analytic helical springs. |
 | [I6 Astra](demos/i6-astra/README.md) | A native assembly with involute gears, nominal fasteners, belts, spline routes, and mechanism checks. |
 | [20 lbf jet](demos/jet20/README.md) | A native compressor, combustor, turbine, housing joints, fasteners, and service routes. The 20 lbf value is a conditional sizing target. |
 | [Fury](demos/fury/README.md) | The parametric YFQ-44A model with 60 inputs, plus the earlier RC finite-edge snapshot and conic-loft baseline. |
 | [B52 fuselage](demos/b52/README.md) | The R7 fair nose blend and accepted cockpit loft. Geometry is derived from a GPL-2.0 artist model, not production aircraft data. |
-| [DDGX concept](demos/ddgx/README.md) | A normalized public-concept exterior with a native hull loft, superstructure, and editable display features, plus the later construction master. Dimensions are inferred. |
+| [DDGX concept](demos/ddgx/README.md) | The current master with 39 inputs and twelve fixed detail bodies, plus the earlier normalized concept exterior and construction notebook. Dimensions are assumed. |
 | [F-16](demos/f16/README.md) | R6 fair airfoils, finite trailing edges, and earlier cross-CAD comparisons. |
 | [A-12](demos/a12/README.md) | Independent section surfaces, fair guides, and the R33 cockpit study. |
 | [F-Cat](demos/fcat/README.md) | A continuous bent tail, cargo-pod fairing, and recorded aerodynamic studies. |

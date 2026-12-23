@@ -1,0 +1,29 @@
+{
+  "source": "marine-prop-r4.stl",
+  "affected_vertex_count": 2420,
+  "total_vertices": 399299,
+  "affected_bounds_mm": [
+    -435.1714172363281,
+    -470.2945251464844,
+    976.3421630859375,
+    434.2193603515625,
+    434.2627868652344,
+    1083.5001220703125
+  ],
+  "affected_radial_range_mm": [
+    434.2200287563272,
+    472.1836240278548
+  ],
+  "affected_axial_range_mm": [
+    976.3421630859375,
+    1083.5001220703125
+  ],
+  "maximum_height_above_seat_mm": 107.18012207031245,
+  "proposed_tool": {
+    "outer_radius_mm": 506,
+    "inner_radius_mm": 434.2,
+    "z_min_mm": 976.32,
+    "z_max_mm": 1098.32
+  },
+  "scope": "Local annular removal only above the existing cap seat; spigot interior is excluded. Root guides, main blade span, cap and drive parts are outside this edit."
+}

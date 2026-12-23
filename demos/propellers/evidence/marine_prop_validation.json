@@ -1,44 +1,288 @@
 {
-  "id": "marine-prop",
-  "triangles": 504484,
-  "vertices": 252108,
-  "components": 1,
-  "watertight": true,
-  "winding_consistent": true,
-  "swept_diameter_mm": 3044.671362644787,
-  "bounds_mm": [
-    [
-      -1278.4541015625,
-      -1503.7803955078125,
-      -731.5264892578125
-    ],
-    [
-      1464.86279296875,
-      1173.782470703125,
-      731.5261840820312
-    ]
-  ],
-  "volume_mm3": 1119818004.242376,
-  "surface_area_mm2": 19015080.97977175,
-  "minimum_triangle_area_mm2": 0.0003037299706502352,
-  "native_variables": 147,
-  "native_build_seconds": 925.4583746999997,
+  "id": "marine-prop-r5",
+  "accepted": true,
+  "native_variables": 291,
+  "native_seconds": 903.4463905000011,
   "native_sweep_count": 1,
   "blade_copies": 3,
-  "native_guides_match_recipe": true,
-  "stl_sha256": "00d4bba9eadef7399a2cee308d5bbf449237f73339bce3c4b77bcab01f8eab87",
-  "cleanup": {
-    "raw_triangles": 504844,
-    "removed_components": 38,
-    "maximum_distance_upper_bound_mm": 1.143373173325362,
-    "retained_vertices_exactly_unchanged": true
-  },
-  "parts": [
+  "native_parameters": [
+    "Forward root twist trim",
+    "Aft root twist trim"
+  ],
+  "meshes": [
     {
-      "triangles": 504484,
-      "volume_mm3": 1119818004.242376,
-      "maximum_extent_mm": 2743.31689453125
+      "name": "Propeller",
+      "file": "marine-prop-r5.stl",
+      "triangles": 818332,
+      "vertices": 409160,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 1641756527.5914192,
+      "minimum_triangle_area_mm2": 0.0005517086443158917,
+      "bounds_mm": [
+        [
+          -1280.572265625,
+          -1505.8265380859375,
+          -1039.1207275390625
+        ],
+        [
+          1494.4365234375,
+          1476.5352783203125,
+          1096.32666015625
+        ]
+      ],
+      "sha256": "1d3ec1ece723d8ef67f8dbeed9bfe06c03e32572426f53f1799780b1e161c324",
+      "swept_diameter_mm": 3046.5854848915374
+    },
+    {
+      "name": "Ogive",
+      "file": "marine-prop-r5_aft_cap.stl",
+      "triangles": 226424,
+      "vertices": 113198,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 39739625.57414129,
+      "minimum_triangle_area_mm2": 0.004124030650490004,
+      "bounds_mm": [
+        [
+          -457.2048034667969,
+          -457.2131042480469,
+          976.3131713867188
+        ],
+        [
+          457.20989990234375,
+          457.21148681640625,
+          1886.28955078125
+        ]
+      ],
+      "sha256": "52bd70dceefd04e1a5ba8d36b526a5bbfa6f93999387903520cf4044d2e13223",
+      "part_metrics": [
+        {
+          "triangles": 226424,
+          "volume_mm3": 39739625.57414129,
+          "max_extent_mm": 914.4245910644531
+        }
+      ]
+    },
+    {
+      "name": "Spline cartridge",
+      "file": "marine-prop-r5_spline_cartridge.stl",
+      "triangles": 1268756,
+      "vertices": 634378,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 257162471.90080667,
+      "minimum_triangle_area_mm2": 0.0004725160207820386,
+      "bounds_mm": [
+        [
+          -290.0079650878906,
+          -290.00579833984375,
+          -1071.3270263671875
+        ],
+        [
+          290.0096740722656,
+          290.01171875,
+          1036.326904296875
+        ]
+      ],
+      "sha256": "259382b7dd28498cac8d4bb7b8156c39550973752dc59614b1e0c97a1610d3fd",
+      "part_metrics": [
+        {
+          "triangles": 1268756,
+          "volume_mm3": 257162471.90080667,
+          "max_extent_mm": 2107.6539306640625
+        }
+      ]
+    },
+    {
+      "name": "Reference shaft",
+      "file": "marine-prop-r5_reference_shaft.stl",
+      "triangles": 695694,
+      "vertices": 347847,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 156143662.82599768,
+      "minimum_triangle_area_mm2": 0.0004066927614595791,
+      "bounds_mm": [
+        [
+          -180.04055786132812,
+          -180.10562133789062,
+          -1456.328125
+        ],
+        [
+          180.0589599609375,
+          180.09048461914062,
+          1246.3255615234375
+        ]
+      ],
+      "sha256": "6671237de4bee0c75cfe727e5c2d37f194471f35729a6cd925c8334f60bb16bf",
+      "part_metrics": [
+        {
+          "triangles": 695694,
+          "volume_mm3": 156143662.82599768,
+          "max_extent_mm": 2702.6536865234375
+        }
+      ]
+    },
+    {
+      "name": "Thrust washer",
+      "file": "marine-prop-r5_thrust_washer.stl",
+      "triangles": 105762,
+      "vertices": 52881,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 9469839.53228673,
+      "minimum_triangle_area_mm2": 0.00033335186454286814,
+      "bounds_mm": [
+        [
+          -300.0113220214844,
+          -300.0177307128906,
+          1036.3126220703125
+        ],
+        [
+          300.015625,
+          300.01513671875,
+          1076.32666015625
+        ]
+      ],
+      "sha256": "68d66eb07ed303f4a2ab2bd3de53925b8c28e70cfeb6f43f563ff3db3c9a6cde",
+      "part_metrics": [
+        {
+          "triangles": 105762,
+          "volume_mm3": 9469839.53228673,
+          "max_extent_mm": 600.0328674316406
+        }
+      ]
+    },
+    {
+      "name": "Shaft retaining nut",
+      "file": "marine-prop-r5_shaft_retainer.stl",
+      "triangles": 85038,
+      "vertices": 42519,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 6381929.325861921,
+      "minimum_triangle_area_mm2": 0.00022986398069722294,
+      "bounds_mm": [
+        [
+          -196.29762268066406,
+          -170.01016235351562,
+          1076.3150634765625
+        ],
+        [
+          196.29835510253906,
+          170.00827026367188,
+          1196.325927734375
+        ]
+      ],
+      "sha256": "090ccc67d2c0fe77c38ced43bb8eded1b47d698725097c50b8d4284dbd5242fc",
+      "part_metrics": [
+        {
+          "triangles": 85038,
+          "volume_mm3": 6381929.325861921,
+          "max_extent_mm": 392.5959777832031
+        }
+      ]
+    },
+    {
+      "name": "Retainer lock bolt",
+      "file": "marine-prop-r5_retainer_lock_bolt.stl",
+      "triangles": 15678,
+      "vertices": 7841,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 34388.24737577776,
+      "minimum_triangle_area_mm2": 0.0007603156318755534,
+      "bounds_mm": [
+        [
+          -208.0048828125,
+          -9.013983726501465,
+          1171.302001953125
+        ],
+        [
+          210.0052032470703,
+          9.024093627929688,
+          1189.3289794921875
+        ]
+      ],
+      "sha256": "0c4e42887b8bc2f3f3e8c75f161700ca77049f6036e5ae04af38fcfe0665ce7c",
+      "part_metrics": [
+        {
+          "triangles": 15678,
+          "volume_mm3": 34388.24737577776,
+          "max_extent_mm": 418.0100860595703
+        }
+      ]
+    },
+    {
+      "name": "Retainer lock nut",
+      "file": "marine-prop-r5_retainer_lock_nut.stl",
+      "triangles": 5518,
+      "vertices": 2759,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 1355.113057543121,
+      "minimum_triangle_area_mm2": 0.0005234750090882859,
+      "bounds_mm": [
+        [
+          -208.00479125976562,
+          -9.011667251586914,
+          1171.3026123046875
+        ],
+        [
+          -199.9958038330078,
+          9.016541481018066,
+          1189.3292236328125
+        ]
+      ],
+      "sha256": "c3f8bdaaba2d0ebcc91b276f1177204d0cdb7b8c59dc7e829c1ef2b3691554b3",
+      "part_metrics": [
+        {
+          "triangles": 5518,
+          "volume_mm3": 1355.113057543121,
+          "max_extent_mm": 18.02820873260498
+        }
+      ]
+    },
+    {
+      "name": "Cover screw",
+      "file": "marine-prop-r5_cap_screw_reference.stl",
+      "triangles": 14394,
+      "vertices": 7199,
+      "components": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 15419.112209586,
+      "minimum_triangle_area_mm2": 0.00016627561763814683,
+      "bounds_mm": [
+        [
+          387.1971435546875,
+          -15.990346908569336,
+          990.3350219726562
+        ],
+        [
+          455.2060546875,
+          15.991365432739258,
+          1022.3060913085938
+        ]
+      ],
+      "sha256": "e4e777550746bc64313278a2032c40f0e131bfa18bacdc8c7dbab1ce1ab72d94",
+      "part_metrics": [
+        {
+          "triangles": 14394,
+          "volume_mm3": 15419.112209586,
+          "max_extent_mm": 68.0089111328125
+        }
+      ]
     }
   ],
-  "scope": "Recorded native source measurement. Public packaging and path replay are offline."
+  "scope": "Native graph state, nominal field signs, and exported surface topology. This does not establish a manufactured fit or operating limit."
 }

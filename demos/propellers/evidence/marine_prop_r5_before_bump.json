@@ -1,0 +1,19 @@
+{
+  "source_sha256": "43a750045dc8dbfb235e881161df5a0f322866fe9c89a4ddabd4b1af268dbc6e",
+  "seat_z_mm": 976.32,
+  "spigot_radius_mm": 434.2,
+  "root_bump_at_barrel_radius_mm": [
+    47.232330322265625,
+    -450.29681396484375,
+    990.7612915039062
+  ],
+  "root_bump_height_mm": 14.4412915039062,
+  "bump_outer_radius_mm": 472.1836240278548,
+  "bump_z_max_mm": 1032.36962890625,
+  "spigot_mesh_noise_excluded_radial_band_mm": 0.8,
+  "camera_target_mm": [
+    47.232330322265625,
+    -450.29681396484375,
+    970.0
+  ]
+}

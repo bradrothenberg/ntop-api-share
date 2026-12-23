@@ -1,0 +1,629 @@
+{
+ "sections": [
+  "01 Inputs | Size and section",
+  "02 Inputs | Waterline half breadths",
+  "03 Inputs | Knuckle line half breadths",
+  "04 Inputs | Keel line",
+  "05 Inputs | Deckhouse",
+  "10 Coordinates",
+  "11 Curve coefficients",
+  "20 Stem",
+  "21 Side",
+  "22 Bottom and bilge",
+  "23 Hull",
+  "30 Deckhouse",
+  "40 Bodies",
+  "41 Fixed detail bodies",
+  "99 Checks"
+ ],
+ "variables": {
+  "X reference plane": "10 Coordinates",
+  "X coordinate [m]": "10 Coordinates",
+  "Y reference plane": "10 Coordinates",
+  "Y coordinate [m]": "10 Coordinates",
+  "Z reference plane": "10 Coordinates",
+  "Z coordinate [m]": "10 Coordinates",
+  "Length factor": "01 Inputs | Size and section",
+  "Beam factor": "01 Inputs | Size and section",
+  "Depth factor": "01 Inputs | Size and section",
+  "Side lean above the knuckle [tan]": "01 Inputs | Size and section",
+  "Transom rake [tan]": "01 Inputs | Size and section",
+  "Flat keel width [m]": "01 Inputs | Size and section",
+  "Waterline half breadth 9 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 22 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 40 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 58 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 76 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 92 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 104 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 124 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 144 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 162 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Waterline half breadth 177 m aft of the stem [m]": "02 Inputs | Waterline half breadths",
+  "Knuckle half breadth 8 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 20 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 36 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 54 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 74 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 94 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 110 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 130 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 150 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 166 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Knuckle half breadth 178 m aft of the stem [m]": "03 Inputs | Knuckle line half breadths",
+  "Keel height at x = 102 m [m]": "04 Inputs | Keel line",
+  "Keel height at x = 116 m [m]": "04 Inputs | Keel line",
+  "Keel height at x = 132 m [m]": "04 Inputs | Keel line",
+  "Keel height at x = 148 m [m]": "04 Inputs | Keel line",
+  "Keel height at x = 163 m [m]": "04 Inputs | Keel line",
+  "Keel height at x = 177 m [m]": "04 Inputs | Keel line",
+  "Mast top height [m]": "05 Inputs | Deckhouse",
+  "Forward stack top height [m]": "05 Inputs | Deckhouse",
+  "Aft stack top height [m]": "05 Inputs | Deckhouse",
+  "Mast wall lean [tan]": "05 Inputs | Deckhouse",
+  "Stack wall lean [tan]": "05 Inputs | Deckhouse",
+  "Smallest size factor": "10 Coordinates",
+  "Ship z, above the baseline [m]": "10 Coordinates",
+  "Ship x, aft of the forward perpendicular [m]": "10 Coordinates",
+  "Transom plane [m]": "23 Hull",
+  "Weather deck height at side [m]": "23 Hull",
+  "Rise of floor [tan] | Multiply 1": "22 Bottom and bilge",
+  "Bilge blend size [m]": "22 Bottom and bilge",
+  "Rise of floor [tan]": "22 Bottom and bilge",
+  "Keel height [m] | Multiply 1": "22 Bottom and bilge",
+  "Keel line | curve coefficient 10": "11 Curve coefficients",
+  "Keel height [m] | Multiply 2": "22 Bottom and bilge",
+  "Keel line | curve coefficient 9": "11 Curve coefficients",
+  "Keel height [m] | Multiply 3": "22 Bottom and bilge",
+  "Keel line | curve coefficient 8": "11 Curve coefficients",
+  "Keel height [m] | Multiply 4": "22 Bottom and bilge",
+  "Keel line | curve coefficient 7": "11 Curve coefficients",
+  "Keel height [m] | Multiply 5": "22 Bottom and bilge",
+  "Keel line | curve coefficient 6": "11 Curve coefficients",
+  "Keel height [m] | Multiply 6": "22 Bottom and bilge",
+  "Keel line | curve coefficient 5": "11 Curve coefficients",
+  "Keel line | curve coefficient 4": "11 Curve coefficients",
+  "Keel line | curve coefficient 3": "11 Curve coefficients",
+  "Bottom slab [m] | Multiply 1": "22 Bottom and bilge",
+  "Ship y, to starboard [m]": "10 Coordinates",
+  "Bottom height [m] | Multiply 1": "22 Bottom and bilge",
+  "Keel height [m]": "22 Bottom and bilge",
+  "Bottom height [m]": "22 Bottom and bilge",
+  "Bottom slab [m]": "22 Bottom and bilge",
+  "Share of the bow shape, 0 at the waterline to 1 at 1.6 m above it": "21 Side",
+  "Knuckle height at this x [m] | Add 1": "21 Side",
+  "Knuckle height at this x [m]": "21 Side",
+  "Waterline to knuckle height [m]": "21 Side",
+  "Height in knuckle spans, 0 at the waterline, 1 at the knuckle": "21 Side",
+  "Slope of the side along z | Multiply 1": "21 Side",
+  "Forward shift of the stem above the waterline [m] | Multiply 1": "20 Stem",
+  "Forward shift of the stem above the waterline [m] | Multiply 2": "20 Stem",
+  "Forward shift of the stem above the waterline [m]": "20 Stem",
+  "Slope of the side along z | Multiply 2": "21 Side",
+  "Slope of the side along z | Multiply 3": "21 Side",
+  "Slope of the side along z | Multiply 4": "21 Side",
+  "Slope of the side along z | Multiply 5": "21 Side",
+  "Slope of the side along z | Multiply 6": "21 Side",
+  "Slope of the side along z | Multiply 7": "21 Side",
+  "Stem x below the waterline [m]": "20 Stem",
+  "Share of the raked stem, 1 at the stem to 0 at 56 m aft of it": "20 Stem",
+  "Distance aft of the stem [m]": "20 Stem",
+  "Inward lean above the knuckle at this x [tan]": "21 Side",
+  "Flare share, 0 at the waterline to 1 at the knuckle | Add 1": "21 Side",
+  "Slope of the side along x | Multiply 1": "21 Side",
+  "Waterline | curve coefficient 14": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 2": "21 Side",
+  "Waterline | curve coefficient 13": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 3": "21 Side",
+  "Waterline | curve coefficient 12": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 4": "21 Side",
+  "Waterline | curve coefficient 11": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 5": "21 Side",
+  "Waterline | curve coefficient 10": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 6": "21 Side",
+  "Waterline | curve coefficient 9": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 7": "21 Side",
+  "Waterline | curve coefficient 8": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 8": "21 Side",
+  "Waterline | curve coefficient 7": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 9": "21 Side",
+  "Waterline | curve coefficient 6": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 10": "21 Side",
+  "Waterline | curve coefficient 5": "11 Curve coefficients",
+  "Waterline | curve coefficient 4": "11 Curve coefficients",
+  "Waterline | curve coefficient 3": "11 Curve coefficients",
+  "Waterline half breadth [m]": "21 Side",
+  "Slope of the side along x | Multiply 11": "21 Side",
+  "Knuckle line | curve coefficient 14": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 12": "21 Side",
+  "Knuckle line | curve coefficient 13": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 13": "21 Side",
+  "Knuckle line | curve coefficient 12": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 14": "21 Side",
+  "Knuckle line | curve coefficient 11": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 15": "21 Side",
+  "Knuckle line | curve coefficient 10": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 16": "21 Side",
+  "Knuckle line | curve coefficient 9": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 17": "21 Side",
+  "Knuckle line | curve coefficient 8": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 18": "21 Side",
+  "Knuckle line | curve coefficient 7": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 19": "21 Side",
+  "Knuckle line | curve coefficient 6": "11 Curve coefficients",
+  "Slope of the side along x | Multiply 20": "21 Side",
+  "Knuckle line | curve coefficient 5": "11 Curve coefficients",
+  "Knuckle line | curve coefficient 4": "11 Curve coefficients",
+  "Knuckle line | curve coefficient 3": "11 Curve coefficients",
+  "Knuckle half breadth [m] | Add 1": "21 Side",
+  "Slope of the side along x | Multiply 21": "21 Side",
+  "Slope of the side along x | Multiply 22": "21 Side",
+  "Slope of the side along x | Multiply 23": "21 Side",
+  "Slope of the side along x | Multiply 24": "21 Side",
+  "Slope of the side along x | Multiply 25": "21 Side",
+  "Slope of the side along x | Multiply 26": "21 Side",
+  "Knuckle half breadth [m]": "21 Side",
+  "Flare from the waterline to the knuckle [m]": "21 Side",
+  "Height above the knuckle in spans | Multiply 1": "21 Side",
+  "Height above the knuckle in spans": "21 Side",
+  "Flare share, 0 at the waterline to 1 at the knuckle": "21 Side",
+  "Slope of the side along x | Multiply 27": "21 Side",
+  "Slope of the side along x | Multiply 28": "21 Side",
+  "Slope of the side along x | Add 29": "21 Side",
+  "Slope of the side along z | Divide 8": "21 Side",
+  "Slope of the side along z | Multiply 9": "21 Side",
+  "Slope of the side along x | Multiply 30": "21 Side",
+  "Slope of the side along z": "21 Side",
+  "Slope of the side along x": "21 Side",
+  "Side half breadth [m]": "21 Side",
+  "Distance from the centre plane, rounded at the stem [m]": "21 Side",
+  "Side slab [m]": "21 Side",
+  "Hull shell, open at the deck and the stern [m] | Multiply 1": "22 Bottom and bilge",
+  "Hull shell, open at the deck and the stern [m]": "22 Bottom and bilge",
+  "Hull in ship coordinates [m]": "23 Hull",
+  "Molded hull": "23 Hull",
+  "Hull above the design waterline": "23 Hull",
+  "Hull above the waterline": "40 Bodies",
+  "Hull below the design waterline": "23 Hull",
+  "Hull below the waterline": "40 Bodies",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 1": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 2": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 3": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 4": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 5": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 6": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 7": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard | Add 8": "30 Deckhouse",
+  "Side screens between the deckhouses, with the boat opening to starboard": "30 Deckhouse",
+  "Aft deckhouse, level 2": "30 Deckhouse",
+  "Aft deckhouse, level 1": "30 Deckhouse",
+  "Forward deckhouse, level 4": "30 Deckhouse",
+  "Forward deckhouse, levels 2 and 3": "30 Deckhouse",
+  "Forward deckhouse, level 1": "30 Deckhouse",
+  "Deckhouses and screens": "30 Deckhouse",
+  "Deckhouse": "40 Bodies",
+  "Forward stack | Divide 1": "30 Deckhouse",
+  "Forward stack | Divide 2": "30 Deckhouse",
+  "Aft stack": "30 Deckhouse",
+  "Forward stack": "30 Deckhouse",
+  "Stacks": "30 Deckhouse",
+  "Stack bodies": "40 Bodies",
+  "Mast": "30 Deckhouse",
+  "Mast body": "40 Bodies",
+  "Whole hull": "40 Bodies",
+  "CHECK Hull, amidships inside": "99 Checks",
+  "CHECK Hull, at the waterline side amidships": "99 Checks",
+  "CHECK Hull, ahead of the stem": "99 Checks",
+  "CHECK Hull, below the keel aft": "99 Checks",
+  "CHECK Deckhouse, inside the bridge tier": "99 Checks",
+  "CHECK Mast, inside": "99 Checks",
+  "Sonar dome": "41 Fixed detail bodies",
+  "Bilge keels": "41 Fixed detail bodies",
+  "Skeg": "41 Fixed detail bodies",
+  "Shaft lines, struts and bossings": "41 Fixed detail bodies",
+  "Propellers": "41 Fixed detail bodies",
+  "Rudders": "41 Fixed detail bodies",
+  "Gun mount": "41 Fixed detail bodies",
+  "Launcher hatches and coamings": "41 Fixed detail bodies",
+  "Radar and planar arrays": "41 Fixed detail bodies",
+  "Mast sensors": "41 Fixed detail bodies",
+  "Close-in weapons, launchers and directors": "41 Fixed detail bodies",
+  "Stem anchor and boats": "41 Fixed detail bodies"
+ },
+ "final_bodies": {
+  "Hull above the waterline": [
+   0.62,
+   0.65,
+   0.68,
+   1.0
+  ],
+  "Hull below the waterline": [
+   0.48,
+   0.1,
+   0.08,
+   1.0
+  ],
+  "Deckhouse": [
+   0.7,
+   0.72,
+   0.75,
+   1.0
+  ],
+  "Stack bodies": [
+   0.7,
+   0.72,
+   0.75,
+   1.0
+  ],
+  "Mast body": [
+   0.7,
+   0.72,
+   0.75,
+   1.0
+  ],
+  "Whole hull": [
+   0.62,
+   0.65,
+   0.68,
+   1.0
+  ],
+  "Sonar dome": [
+   0.48,
+   0.1,
+   0.08,
+   1.0
+  ],
+  "Bilge keels": [
+   0.48,
+   0.1,
+   0.08,
+   1.0
+  ],
+  "Skeg": [
+   0.48,
+   0.1,
+   0.08,
+   1.0
+  ],
+  "Shaft lines, struts and bossings": [
+   0.48,
+   0.1,
+   0.08,
+   1.0
+  ],
+  "Propellers": [
+   0.72,
+   0.56,
+   0.3,
+   1.0
+  ],
+  "Rudders": [
+   0.48,
+   0.1,
+   0.08,
+   1.0
+  ],
+  "Gun mount": [
+   0.55,
+   0.57,
+   0.6,
+   1.0
+  ],
+  "Launcher hatches and coamings": [
+   0.55,
+   0.57,
+   0.6,
+   1.0
+  ],
+  "Radar and planar arrays": [
+   0.88,
+   0.89,
+   0.9,
+   1.0
+  ],
+  "Mast sensors": [
+   0.55,
+   0.57,
+   0.6,
+   1.0
+  ],
+  "Close-in weapons, launchers and directors": [
+   0.55,
+   0.57,
+   0.6,
+   1.0
+  ],
+  "Stem anchor and boats": [
+   0.25,
+   0.26,
+   0.28,
+   1.0
+  ]
+ },
+ "inputs": [
+  {
+   "name": "Length factor",
+   "section": "01 Inputs | Size and section",
+   "doc": "Stretches the whole ship along x. 1 gives 176 m on the waterline and 190.1 m overall.",
+   "value": 1.0
+  },
+  {
+   "name": "Beam factor",
+   "section": "01 Inputs | Size and section",
+   "doc": "Stretches the whole ship across. 1 gives 21.7 m on the waterline and 23.8 m at the knuckle.",
+   "value": 1.0
+  },
+  {
+   "name": "Depth factor",
+   "section": "01 Inputs | Size and section",
+   "doc": "Stretches the whole ship in height. 1 gives a draught of 6.8 m and the weather deck at 14.6 m.",
+   "value": 1.0
+  },
+  {
+   "name": "Side lean above the knuckle [tan]",
+   "section": "01 Inputs | Size and section",
+   "doc": "Inward lean of the hull side above the knuckle and of the deckhouse walls that continue it.",
+   "value": 0.176
+  },
+  {
+   "name": "Transom rake [tan]",
+   "section": "01 Inputs | Size and section",
+   "doc": "Lean of the transom, top aft.",
+   "value": 0.14
+  },
+  {
+   "name": "Flat keel width [m]",
+   "section": "01 Inputs | Size and section",
+   "doc": "Width of the flat of the keel; the rise of floor starts at its edge.",
+   "value": 1.6
+  },
+  {
+   "name": "Waterline half breadth 9 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 1.62
+  },
+  {
+   "name": "Waterline half breadth 22 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 4.05
+  },
+  {
+   "name": "Waterline half breadth 40 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 7.05
+  },
+  {
+   "name": "Waterline half breadth 58 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 9.2
+  },
+  {
+   "name": "Waterline half breadth 76 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 10.35
+  },
+  {
+   "name": "Waterline half breadth 92 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 10.78
+  },
+  {
+   "name": "Waterline half breadth 104 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 10.8
+  },
+  {
+   "name": "Waterline half breadth 124 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 10.55
+  },
+  {
+   "name": "Waterline half breadth 144 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 9.85
+  },
+  {
+   "name": "Waterline half breadth 162 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 8.95
+  },
+  {
+   "name": "Waterline half breadth 177 m aft of the stem [m]",
+   "section": "02 Inputs | Waterline half breadths",
+   "doc": "",
+   "value": 8.0
+  },
+  {
+   "name": "Knuckle half breadth 8 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 2.6
+  },
+  {
+   "name": "Knuckle half breadth 20 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 5.55
+  },
+  {
+   "name": "Knuckle half breadth 36 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 8.45
+  },
+  {
+   "name": "Knuckle half breadth 54 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 10.45
+  },
+  {
+   "name": "Knuckle half breadth 74 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 11.5
+  },
+  {
+   "name": "Knuckle half breadth 94 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 11.88
+  },
+  {
+   "name": "Knuckle half breadth 110 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 11.9
+  },
+  {
+   "name": "Knuckle half breadth 130 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 11.75
+  },
+  {
+   "name": "Knuckle half breadth 150 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 11.3
+  },
+  {
+   "name": "Knuckle half breadth 166 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 10.75
+  },
+  {
+   "name": "Knuckle half breadth 178 m aft of the stem [m]",
+   "section": "03 Inputs | Knuckle line half breadths",
+   "doc": "",
+   "value": 10.25
+  },
+  {
+   "name": "Keel height at x = 102 m [m]",
+   "section": "04 Inputs | Keel line",
+   "doc": "",
+   "value": 0.12
+  },
+  {
+   "name": "Keel height at x = 116 m [m]",
+   "section": "04 Inputs | Keel line",
+   "doc": "",
+   "value": 0.7
+  },
+  {
+   "name": "Keel height at x = 132 m [m]",
+   "section": "04 Inputs | Keel line",
+   "doc": "",
+   "value": 1.95
+  },
+  {
+   "name": "Keel height at x = 148 m [m]",
+   "section": "04 Inputs | Keel line",
+   "doc": "",
+   "value": 3.55
+  },
+  {
+   "name": "Keel height at x = 163 m [m]",
+   "section": "04 Inputs | Keel line",
+   "doc": "",
+   "value": 5.05
+  },
+  {
+   "name": "Keel height at x = 177 m [m]",
+   "section": "04 Inputs | Keel line",
+   "doc": "",
+   "value": 6.25
+  },
+  {
+   "name": "Mast top height [m]",
+   "section": "05 Inputs | Deckhouse",
+   "doc": "Height of the top of the mast above the baseline.",
+   "value": 44.5
+  },
+  {
+   "name": "Forward stack top height [m]",
+   "section": "05 Inputs | Deckhouse",
+   "doc": "Height of the top of the forward stack.",
+   "value": 31.5
+  },
+  {
+   "name": "Aft stack top height [m]",
+   "section": "05 Inputs | Deckhouse",
+   "doc": "Height of the top of the aft stack.",
+   "value": 28.5
+  },
+  {
+   "name": "Mast wall lean [tan]",
+   "section": "05 Inputs | Deckhouse",
+   "doc": "Inward lean of the mast walls.",
+   "value": 0.085
+  },
+  {
+   "name": "Stack wall lean [tan]",
+   "section": "05 Inputs | Deckhouse",
+   "doc": "Inward lean of the stack walls.",
+   "value": 0.12
+  }
+ ],
+ "title": "DDG(X) concept | hull and deckhouse",
+ "descriptions": {
+  "01 Inputs | Size and section": "Overall factors and the numbers that shape the midship section. Units are in the names; a tangent is a slope (0.176 is 10 degrees).\n- Length factor (default 1): Stretches the whole ship along x. 1 gives 176 m on the waterline and 190.1 m overall.\n- Beam factor (default 1): Stretches the whole ship across. 1 gives 21.7 m on the waterline and 23.8 m at the knuckle.\n- Depth factor (default 1): Stretches the whole ship in height. 1 gives a draught of 6.8 m and the weather deck at 14.6 m.\n- Side lean above the knuckle [tan] (default 0.176): Inward lean of the hull side above the knuckle and of the deckhouse walls that continue it.\n- Transom rake [tan] (default 0.14): Lean of the transom, top aft.\n- Flat keel width [m] (default 1.6): Width of the flat of the keel; the rise of floor starts at its edge.",
+  "02 Inputs | Waterline half breadths": "Half breadth of the design waterline (6.8 m above the baseline) at fixed distances aft of the stem. The curve is a spline through these values; the stem end is 0.",
+  "03 Inputs | Knuckle line half breadths": "Half breadth of the knuckle line (the widest line of the side, 11.6 m above the baseline amidships) at fixed distances aft of the stem. Forward of 46 m a fixed correction for the bow is added to this curve above the waterline.",
+  "04 Inputs | Keel line": "Height of the hull bottom on the centre line, aft of amidships where the bottom rises to the transom. Forward of 90 m the keel is on the baseline.",
+  "05 Inputs | Deckhouse": "Top heights and wall leans of the mast and the stacks.\n- Mast top height [m] (default 44.5): Height of the top of the mast above the baseline.\n- Forward stack top height [m] (default 31.5): Height of the top of the forward stack.\n- Aft stack top height [m] (default 28.5): Height of the top of the aft stack.\n- Mast wall lean [tan] (default 0.085): Inward lean of the mast walls.\n- Stack wall lean [tan] (default 0.12): Inward lean of the stack walls.",
+  "10 Coordinates": "X, Y and Z give the position of every point in metres. The ship coordinates are made from them by dividing by the three size factors: x runs aft from the forward perpendicular, y to starboard, z up from the baseline. Every shape below is a formula of these fields: negative inside, positive outside.",
+  "11 Curve coefficients": "Coefficients of the three curves that have inputs, computed from the input values. Do not edit; change the inputs.",
+  "20 Stem": "The stem line and the distance aft of the stem at which the waterline shapes are read. Below the waterline the stem is a fixed curve; above it the stem is straight and raked forward to a point at the knuckle height and leans back from there to the deck.",
+  "21 Side": "Half breadth of the side at every x and z: the waterline curve plus flare up to the knuckle, then the inward lean above it. The two slopes of the side are computed with it, so that the side formula can be divided by its gradient and read as a distance.",
+  "22 Bottom and bilge": "The bottom: keel line plus rise of floor, and the bilge blend that joins bottom and side.",
+  "23 Hull": "Side and bottom joined, cut by the weather deck (sheer line) and the raked transom.",
+  "30 Deckhouse": "Each tier is a prism whose flat walls lean inboard: at its reference height the plan is a fixed polygon, and every wall moves inboard by lean times height above it.",
+  "40 Bodies": "The finished bodies. Show or hide them here.",
+  "41 Fixed detail bodies": "Detail that is stored in the notebook as finished implicit bodies: underwater appendages, weapons, sensors, anchors and boats. These bodies do not change with the inputs: they fit the ship at the default input values.",
+  "99 Checks": "Bodies evaluated at fixed points; the same numbers are computed outside nTop in the checks file."
+ },
+ "shown": [
+  "Hull above the waterline",
+  "Hull below the waterline",
+  "Deckhouse",
+  "Stack bodies",
+  "Mast body",
+  "Sonar dome",
+  "Bilge keels",
+  "Skeg",
+  "Shaft lines, struts and bossings",
+  "Propellers",
+  "Rudders",
+  "Gun mount",
+  "Launcher hatches and coamings",
+  "Radar and planar arrays",
+  "Mast sensors",
+  "Close-in weapons, launchers and directors",
+  "Stem anchor and boats"
+ ],
+ "view": {
+  "eye": [
+   -150.0,
+   170.0,
+   95.0
+  ],
+  "target": [
+   82.0,
+   0.0,
+   12.0
+  ],
+  "half_height": 62.0
+ }
+}

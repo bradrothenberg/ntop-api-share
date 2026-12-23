@@ -13,3 +13,9 @@ Retain raw mesh exports and validate any fragment cleanup. Mesh quality is separ
 Do not add reference photos, cached large blade notebooks, meshes, solver logs, cloud credentials, or application binaries to Git.
 
 Preserve the marine screw's continuous return and buried root ends. Keep the aft cap separate. Its screws retain the cover only. The shaft-specific splined cartridge and axial retainer require a selected drive before compatibility can be claimed.
+
+Marine revision 3 keeps the ogive separate, the two root-angle trims editable, and all loop edges free of the reported pointed fold in inspected native views. Preserve the modeled spline cartridge, matching shaft, drive keys, and separate axial retention. Recheck rail regularity and mating clearances after parameter edits.
+
+R4 must keep the foil nose ahead of the tail throughout the return for the declared rotation. Preserve check_saved_edge_identity.py and its native-recipe regression. Do not accept equal unsigned root angles or a watertight mesh as proof of edge orientation. Label the mesh diagnostic separately from the six native nTop captures.
+
+Keep the aft cap seat flat after the blade-root blend. Preserve the annular finishing operation and verify its final export connection, native circumference checks, mesh shoulder deviation, and matched native close-ups.

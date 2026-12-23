@@ -1,0 +1,39 @@
+{
+ "model": "ddgx",
+ "body": "Deckhouse",
+ "inputs": {},
+ "box": [
+  [
+   40.0,
+   -13.0,
+   13.5
+  ],
+  [
+   146.0,
+   13.0,
+   30.0
+  ]
+ ],
+ "triangles": 13930056,
+ "vertices": 6965026,
+ "tolerance_m": 0.06,
+ "python_field_at_ntop_vertices": {
+  "mean_abs_m": 1.145409867030532e-06,
+  "p99_abs_m": 1.0402613050813098e-05,
+  "max_abs_m": 0.0023499287443308177
+ },
+ "mesh_bounds_min": [
+  41.8944,
+  -11.4697,
+  14.0
+ ],
+ "mesh_bounds_max": [
+  144.1056,
+  11.4696,
+  29.1
+ ],
+ "ntopcl_exit": 0,
+ "ntopcl_seconds": 310,
+ "stl_bytes": 696502884,
+ "when": "2026-12-21 08:41"
+}
