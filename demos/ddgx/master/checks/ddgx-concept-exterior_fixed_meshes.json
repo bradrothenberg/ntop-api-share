@@ -1,0 +1,202 @@
+{
+ "model": "ddgx",
+ "tolerance_m": 0.12,
+ "ntopcl_exit": 0,
+ "ntopcl_seconds": 235,
+ "when": "2026-12-21 09:53",
+ "bodies": {
+  "sonar-dome": {
+   "title": "Sonar dome",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 289744,
+   "mesh_min": [
+    -1.2995,
+    -1.8997,
+    -2.0866
+   ],
+   "mesh_max": [
+    26.8525,
+    1.8997,
+    5.1951
+   ],
+   "inside_recorded_box": true
+  },
+  "bilge-keels": {
+   "title": "Bilge keels",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 99759,
+   "mesh_min": [
+    62.1769,
+    -10.0645,
+    1.2706
+   ],
+   "mesh_max": [
+    109.9551,
+    10.0645,
+    2.6129
+   ],
+   "inside_recorded_box": true
+  },
+  "skeg": {
+   "title": "Skeg",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 50978,
+   "mesh_min": [
+    121.8134,
+    -0.28,
+    0.9825
+   ],
+   "mesh_max": [
+    149.847,
+    0.28,
+    3.6934
+   ],
+   "inside_recorded_box": true
+  },
+  "shaft-lines": {
+   "title": "Shaft lines, struts and bossings",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 217670,
+   "mesh_min": [
+    134.4161,
+    -7.7732,
+    0.7443
+   ],
+   "mesh_max": [
+    162.3158,
+    7.7732,
+    5.5824
+   ],
+   "inside_recorded_box": true
+  },
+  "propellers": {
+   "title": "Propellers",
+   "meshed": false,
+   "tolerance_m": 0.12,
+   "note": "empty mesh at this tolerance"
+  },
+  "rudders": {
+   "title": "Rudders",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 54740,
+   "mesh_min": [
+    167.4631,
+    -5.3995,
+    0.8697
+   ],
+   "mesh_max": [
+    171.2897,
+    5.3995,
+    9.4
+   ],
+   "inside_recorded_box": true
+  },
+  "gun": {
+   "title": "Gun mount",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 89092,
+   "mesh_min": [
+    19.4129,
+    -1.7898,
+    14.8059
+   ],
+   "mesh_max": [
+    29.4522,
+    1.7898,
+    17.6871
+   ],
+   "inside_recorded_box": true
+  },
+  "launchers": {
+   "title": "Launcher hatches and coamings",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 44513,
+   "mesh_min": [
+    34.215,
+    -2.67,
+    14.67
+   ],
+   "mesh_max": [
+    97.9752,
+    2.625,
+    14.9869
+   ],
+   "inside_recorded_box": true
+  },
+  "radar-arrays": {
+   "title": "Radar and planar arrays",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 173846,
+   "mesh_min": [
+    45.4549,
+    -8.6143,
+    20.9575
+   ],
+   "mesh_max": [
+    65.0455,
+    8.6143,
+    28.2087
+   ],
+   "inside_recorded_box": true
+  },
+  "mast-sensors": {
+   "title": "Mast sensors",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 57820,
+   "mesh_min": [
+    53.435,
+    -4.5007,
+    29.1359
+   ],
+   "mesh_max": [
+    61.5912,
+    4.5003,
+    49.3085
+   ],
+   "inside_recorded_box": true
+  },
+  "weapons-and-directors": {
+   "title": "Close-in weapons, launchers and directors",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 141451,
+   "mesh_min": [
+    43.09,
+    -10.8973,
+    16.2873
+   ],
+   "mesh_max": [
+    143.4964,
+    10.8973,
+    33.1636
+   ],
+   "inside_recorded_box": true
+  },
+  "anchors-and-boats": {
+   "title": "Stem anchor and boats",
+   "meshed": true,
+   "tolerance_m": 0.12,
+   "triangles": 117885,
+   "mesh_min": [
+    -9.1803,
+    -0.7624,
+    9.9715
+   ],
+   "mesh_max": [
+    87.8165,
+    10.628,
+    20.6186
+   ],
+   "inside_recorded_box": true
+  }
+ }
+}

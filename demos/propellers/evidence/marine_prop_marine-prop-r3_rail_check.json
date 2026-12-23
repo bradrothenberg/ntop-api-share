@@ -1,0 +1,15 @@
+{
+  "spine": {
+    "minimum_speed_mm": 2371.2563038744206,
+    "maximum_curvature_per_mm": 0.0023749367459505663,
+    "point_count": 81,
+    "regular": true
+  },
+  "edge_rail": {
+    "minimum_speed_mm": 397.14322285379285,
+    "maximum_curvature_per_mm": 0.019516415914710174,
+    "point_count": 81,
+    "regular": true
+  },
+  "scope": "C2 host cubic interpolants through the submitted native guide points; final native surface inspection is separate."
+}

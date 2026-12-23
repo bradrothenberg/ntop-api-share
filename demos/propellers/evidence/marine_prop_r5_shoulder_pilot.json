@@ -1,0 +1,731 @@
+{
+  "success": true,
+  "seconds": 704.2100874999996,
+  "checks": [
+    {
+      "name": "CHECK R5 clear seat 0",
+      "point_mm": [
+        445.0,
+        0.0,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 0",
+      "point_mm": [
+        445.0,
+        0.0,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 0",
+      "point_mm": [
+        430.0,
+        0.0,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 15",
+      "point_mm": [
+        429.8369926986354,
+        115.17447507062172,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 15",
+      "point_mm": [
+        429.8369926986354,
+        115.17447507062172,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 15",
+      "point_mm": [
+        415.3481053042994,
+        111.29218939408392,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 30",
+      "point_mm": [
+        385.38130468407525,
+        222.49999999999997,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 30",
+      "point_mm": [
+        385.38130468407525,
+        222.49999999999997,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 30",
+      "point_mm": [
+        372.39092362730867,
+        214.99999999999997,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 45",
+      "point_mm": [
+        314.6625176280137,
+        314.6625176280137,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 45",
+      "point_mm": [
+        314.6625176280137,
+        314.6625176280137,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 45",
+      "point_mm": [
+        304.05591591021545,
+        304.05591591021545,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 60",
+      "point_mm": [
+        222.50000000000006,
+        385.3813046840752,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 60",
+      "point_mm": [
+        222.50000000000006,
+        385.3813046840752,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 60",
+      "point_mm": [
+        215.00000000000006,
+        372.3909236273086,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 75",
+      "point_mm": [
+        115.17447507062172,
+        429.8369926986354,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 75",
+      "point_mm": [
+        115.17447507062172,
+        429.8369926986354,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 75",
+      "point_mm": [
+        111.29218939408392,
+        415.3481053042994,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 90",
+      "point_mm": [
+        2.7248391281028608e-14,
+        445.0,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 90",
+      "point_mm": [
+        2.7248391281028608e-14,
+        445.0,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 90",
+      "point_mm": [
+        2.6329906181668095e-14,
+        430.0,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 105",
+      "point_mm": [
+        -115.17447507062178,
+        429.8369926986354,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 105",
+      "point_mm": [
+        -115.17447507062178,
+        429.8369926986354,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 105",
+      "point_mm": [
+        -111.29218939408396,
+        415.3481053042994,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 120",
+      "point_mm": [
+        -222.49999999999991,
+        385.38130468407525,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 120",
+      "point_mm": [
+        -222.49999999999991,
+        385.38130468407525,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 120",
+      "point_mm": [
+        -214.99999999999991,
+        372.39092362730867,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 135",
+      "point_mm": [
+        -314.66251762801363,
+        314.6625176280137,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 135",
+      "point_mm": [
+        -314.66251762801363,
+        314.6625176280137,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 135",
+      "point_mm": [
+        -304.0559159102154,
+        304.05591591021545,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 150",
+      "point_mm": [
+        -385.38130468407525,
+        222.49999999999997,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 150",
+      "point_mm": [
+        -385.38130468407525,
+        222.49999999999997,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 150",
+      "point_mm": [
+        -372.39092362730867,
+        214.99999999999997,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 165",
+      "point_mm": [
+        -429.83699269863536,
+        115.17447507062185,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 165",
+      "point_mm": [
+        -429.83699269863536,
+        115.17447507062185,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 165",
+      "point_mm": [
+        -415.34810530429934,
+        111.29218939408403,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 180",
+      "point_mm": [
+        -445.0,
+        5.4496782562057217e-14,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 180",
+      "point_mm": [
+        -445.0,
+        5.4496782562057217e-14,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 180",
+      "point_mm": [
+        -430.0,
+        5.265981236333619e-14,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 195",
+      "point_mm": [
+        -429.8369926986354,
+        -115.17447507062175,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 195",
+      "point_mm": [
+        -429.8369926986354,
+        -115.17447507062175,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 195",
+      "point_mm": [
+        -415.3481053042994,
+        -111.29218939408395,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 210",
+      "point_mm": [
+        -385.3813046840752,
+        -222.50000000000006,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 210",
+      "point_mm": [
+        -385.3813046840752,
+        -222.50000000000006,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 210",
+      "point_mm": [
+        -372.3909236273086,
+        -215.00000000000006,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 225",
+      "point_mm": [
+        -314.66251762801375,
+        -314.66251762801363,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 225",
+      "point_mm": [
+        -314.66251762801375,
+        -314.66251762801363,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 225",
+      "point_mm": [
+        -304.0559159102155,
+        -304.0559159102154,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 240",
+      "point_mm": [
+        -222.5000000000002,
+        -385.38130468407513,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 240",
+      "point_mm": [
+        -222.5000000000002,
+        -385.38130468407513,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 240",
+      "point_mm": [
+        -215.0000000000002,
+        -372.39092362730855,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 255",
+      "point_mm": [
+        -115.17447507062168,
+        -429.8369926986354,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 255",
+      "point_mm": [
+        -115.17447507062168,
+        -429.8369926986354,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 255",
+      "point_mm": [
+        -111.29218939408388,
+        -415.3481053042994,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 270",
+      "point_mm": [
+        -8.174517384308582e-14,
+        -445.0,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 270",
+      "point_mm": [
+        -8.174517384308582e-14,
+        -445.0,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 270",
+      "point_mm": [
+        -7.898971854500427e-14,
+        -430.0,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 285",
+      "point_mm": [
+        115.17447507062153,
+        -429.83699269863547,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 285",
+      "point_mm": [
+        115.17447507062153,
+        -429.83699269863547,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 285",
+      "point_mm": [
+        111.29218939408372,
+        -415.3481053042994,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 300",
+      "point_mm": [
+        222.50000000000006,
+        -385.3813046840752,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 300",
+      "point_mm": [
+        222.50000000000006,
+        -385.3813046840752,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 300",
+      "point_mm": [
+        215.00000000000006,
+        -372.3909236273086,
+        980.0
+      ],
+      "value": -0.16535433070865851,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 315",
+      "point_mm": [
+        314.6625176280136,
+        -314.66251762801375,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 315",
+      "point_mm": [
+        314.6625176280136,
+        -314.66251762801375,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 315",
+      "point_mm": [
+        304.05591591021533,
+        -304.0559159102155,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 330",
+      "point_mm": [
+        385.3813046840751,
+        -222.5000000000002,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 330",
+      "point_mm": [
+        385.3813046840751,
+        -222.5000000000002,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 330",
+      "point_mm": [
+        372.3909236273085,
+        -215.0000000000002,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 clear seat 345",
+      "point_mm": [
+        429.8369926986354,
+        -115.17447507062171,
+        980.0
+      ],
+      "value": 0.20489235748591036,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 shoulder material 345",
+      "point_mm": [
+        429.8369926986354,
+        -115.17447507062171,
+        975.0
+      ],
+      "value": -0.051969618309197725,
+      "units": "in"
+    },
+    {
+      "name": "CHECK R5 spigot material 345",
+      "point_mm": [
+        415.3481053042994,
+        -111.29218939408389,
+        980.0
+      ],
+      "value": -0.1653543307086607,
+      "units": "in"
+    }
+  ],
+  "body_state": {
+    "blockId": "Marine screw with flush aft shoulder",
+    "buildState": "e_OK",
+    "pauseState": "e_UNPAUSED"
+  }
+}

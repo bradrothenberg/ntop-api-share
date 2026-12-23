@@ -36,6 +36,21 @@ The assembly uses upper and lower integral bulkhead eyes, forked spar roots, eig
 
 The recorded source checks report 1,997 geometry probes passed, 174 embedded assembly definitions, and 128 GUI variables with `e_OK` states. These establish the stated geometry and graph checks. They do not establish structural capacity. The local fork stress screens fail, and the complete Revision G aircraft analysis remains open. No new Revision G STEP is claimed.
 
+## Later revisions N and O (added 23 December 2026)
+
+Revisions N and O are later than G and H. Revision N widened the wing bays, reduced the ordinary wing ribs to 16 across both sides, and reduced the exterior layout to 77 panels. Revision O aligned ten tail ribs to the local tail span and added lands and support ribs around the four spar-root forks.
+
+- [Revision N skin layout](models/rev-n-skin-layout.ntop): the separate 77-panel layout, copied from version 0.2.0 of the community package.
+- [Panel schedule](inputs/panel-schedule-rev-n.csv): panel identities, extents, region and status.
+- Notes: [Revision N source guide](notes/revision-n-source-guide.md), [Revision O tail](notes/revision-o-tail.md), [Revision O source overview](notes/revision-o-source-overview.md). Their source-relative paths refer to the original workspace.
+- Evidence: [Revision O publication record](evidence/revision-o-publication.json) and [package validation](evidence/revision-o-package-validation.json).
+
+The two complete Revision O notebooks, with installed and exploded skins, are about 78 MB each. They are too large for this repository. Download them from the [community package](https://github.com/nTopology/Utilities-community/tree/main/packages/bradrothenberg/civil-research-aircraft-rev-g).
+
+![Revision O installed skins and native structure](reports/assets/revision-o/installed-skins.png)
+
+The Revision O record has 2,164 native feature probes. They are finite geometric checks, not strength, buckling or fatigue qualification. This repository did not open or re-run these notebooks. The Revision N notebook is not listed in manifest.json and is not handled by the preparation script.
+
 ## Revision H follow-up
 
 Revision H is a separate later study. It broadens the lower side sections of both primary bulkheads while retaining the Revision G pin centers, bores, spar forks, and longeron routes. The complete assembly, both primaries, and a lower-joint presentation are included.

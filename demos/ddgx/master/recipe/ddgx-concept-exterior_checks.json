@@ -1,0 +1,83 @@
+{
+ "points": {
+  "Hull, amidships inside": [
+   88.0,
+   0.0,
+   8.0
+  ],
+  "Hull, at the waterline side amidships": [
+   104.0,
+   10.8,
+   6.8
+  ],
+  "Hull, ahead of the stem": [
+   -14.0,
+   0.0,
+   12.6
+  ],
+  "Hull, below the keel aft": [
+   150.0,
+   0.0,
+   3.0
+  ],
+  "Deckhouse, inside the bridge tier": [
+   55.0,
+   0.0,
+   23.0
+  ],
+  "Mast, inside": [
+   58.0,
+   0.0,
+   35.0
+  ]
+ },
+ "host_values": {
+  "CHECK Hull, amidships inside": -6.5980757717438046,
+  "CHECK Hull, at the waterline side amidships": -0.0140791375953917,
+  "CHECK Hull, ahead of the stem": 0.17856294677546103,
+  "CHECK Hull, below the keel aft": 0.7513755281445391,
+  "CHECK Deckhouse, inside the bridge tier": -2.6000000000000014,
+  "CHECK Mast, inside": -1.9913193057936858
+ },
+ "inputs": {
+  "Length factor": 1.0,
+  "Beam factor": 1.0,
+  "Depth factor": 1.0,
+  "Side lean above the knuckle [tan]": 0.176,
+  "Transom rake [tan]": 0.14,
+  "Flat keel width [m]": 1.6,
+  "Waterline half breadth 9 m aft of the stem [m]": 1.62,
+  "Waterline half breadth 22 m aft of the stem [m]": 4.05,
+  "Waterline half breadth 40 m aft of the stem [m]": 7.05,
+  "Waterline half breadth 58 m aft of the stem [m]": 9.2,
+  "Waterline half breadth 76 m aft of the stem [m]": 10.35,
+  "Waterline half breadth 92 m aft of the stem [m]": 10.78,
+  "Waterline half breadth 104 m aft of the stem [m]": 10.8,
+  "Waterline half breadth 124 m aft of the stem [m]": 10.55,
+  "Waterline half breadth 144 m aft of the stem [m]": 9.85,
+  "Waterline half breadth 162 m aft of the stem [m]": 8.95,
+  "Waterline half breadth 177 m aft of the stem [m]": 8.0,
+  "Knuckle half breadth 8 m aft of the stem [m]": 2.6,
+  "Knuckle half breadth 20 m aft of the stem [m]": 5.55,
+  "Knuckle half breadth 36 m aft of the stem [m]": 8.45,
+  "Knuckle half breadth 54 m aft of the stem [m]": 10.45,
+  "Knuckle half breadth 74 m aft of the stem [m]": 11.5,
+  "Knuckle half breadth 94 m aft of the stem [m]": 11.88,
+  "Knuckle half breadth 110 m aft of the stem [m]": 11.9,
+  "Knuckle half breadth 130 m aft of the stem [m]": 11.75,
+  "Knuckle half breadth 150 m aft of the stem [m]": 11.3,
+  "Knuckle half breadth 166 m aft of the stem [m]": 10.75,
+  "Knuckle half breadth 178 m aft of the stem [m]": 10.25,
+  "Keel height at x = 102 m [m]": 0.12,
+  "Keel height at x = 116 m [m]": 0.7,
+  "Keel height at x = 132 m [m]": 1.95,
+  "Keel height at x = 148 m [m]": 3.55,
+  "Keel height at x = 163 m [m]": 5.05,
+  "Keel height at x = 177 m [m]": 6.25,
+  "Mast top height [m]": 44.5,
+  "Forward stack top height [m]": 31.5,
+  "Aft stack top height [m]": 28.5,
+  "Mast wall lean [tan]": 0.085,
+  "Stack wall lean [tan]": 0.12
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "accepted": true,
+  "shoulder_z_mm": 976.32,
+  "spigot_radius_mm": 434.2,
+  "old_bump_height_at_barrel_mm": 14.4412915039062,
+  "maximum_mesh_height_above_seat_mm": 0.008491210937449978,
+  "maximum_spigot_mesh_radial_excess_mm": 0.14201981804291108,
+  "removed_volume_mm3": 105285.68807530403,
+  "removed_volume_percent": 0.006412579135694973,
+  "native_sample_count": 72,
+  "unchanged_hardware_exports": 8,
+  "scope": "Native annular finishing operation after the smooth union. This retains a flat mechanical seat and cylindrical spigot; mesh deviations are reported separately from nominal fields.",
+  "minimum_sampled_cap_cavity_radial_gap_mm": 1.1944133518083504,
+  "cap_gap_scope": "R5 propeller mesh vertices above the seat versus the unchanged analytic ogive cavity. The cap seating face intentionally contacts the shoulder."
+}

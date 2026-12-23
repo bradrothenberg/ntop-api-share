@@ -1,0 +1,6 @@
+{
+  "dense_points": 1680,
+  "coarse_points": 528,
+  "maximum_reference_vertex_distance_mm": 0.01948265635586728,
+  "scope": "Discrete dense-to-coarse profile comparison, not a certified machining tolerance."
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "Analytical section transport. Numerical local regularity checks do not prove global non-intersection. Native sweep and mesh inspection are separate.",
+  "original_pilot_frame_roll_degrees": 337.33718743,
+  "revised_frame_roll_degrees": -22.66281257,
+  "checks": [
+    {
+      "trim_degrees": [
+        0,
+        0
+      ],
+      "minimum_parameter_angle_sine": 0.6085735632687215,
+      "minimum_inner_edge_speed_mm": 3875.4391181972223,
+      "positive_regular_parameterization": true
+    },
+    {
+      "trim_degrees": [
+        -10,
+        0
+      ],
+      "minimum_parameter_angle_sine": 0.7632708029489778,
+      "minimum_inner_edge_speed_mm": 3875.4391098674582,
+      "positive_regular_parameterization": true
+    },
+    {
+      "trim_degrees": [
+        10,
+        0
+      ],
+      "minimum_parameter_angle_sine": 0.5147957003254563,
+      "minimum_inner_edge_speed_mm": 3744.013121669597,
+      "positive_regular_parameterization": true
+    },
+    {
+      "trim_degrees": [
+        0,
+        -10
+      ],
+      "minimum_parameter_angle_sine": 0.49417419806344426,
+      "minimum_inner_edge_speed_mm": 3710.5654307136742,
+      "positive_regular_parameterization": true
+    },
+    {
+      "trim_degrees": [
+        0,
+        10
+      ],
+      "minimum_parameter_angle_sine": 0.7627405792990893,
+      "minimum_inner_edge_speed_mm": 3907.698229922045,
+      "positive_regular_parameterization": true
+    },
+    {
+      "trim_degrees": [
+        -10,
+        10
+      ],
+      "minimum_parameter_angle_sine": 0.8821396337406967,
+      "minimum_inner_edge_speed_mm": 4029.7202547379443,
+      "positive_regular_parameterization": true
+    },
+    {
+      "trim_degrees": [
+        10,
+        -10
+      ],
+      "minimum_parameter_angle_sine": 0.40289052421624794,
+      "minimum_inner_edge_speed_mm": 3710.565439469616,
+      "positive_regular_parameterization": true
+    }
+  ]
+}

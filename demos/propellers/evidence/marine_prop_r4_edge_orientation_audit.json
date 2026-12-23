@@ -1,0 +1,299 @@
+{
+  "scope": "801 host guide stations and 192 foil points per section. Chord-motion sign checks physical edge ordering for the declared rotation and a reference helix advance of 1.084D per revolution. This is a geometric convention, not a CFD operating-point validation. Local surface regularity does not prove global nonintersection.",
+  "checks": [
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        0,
+        0
+      ],
+      "minimum_chord_motion_dot": -0.6283900933954976,
+      "endpoint_chord_motion_dot": [
+        -0.6283900933954976,
+        0.6283900933954972
+      ],
+      "reversed_stations": 400,
+      "minimum_rotation_direction_dot": -0.432023566473689,
+      "endpoint_rotation_direction_dot": [
+        0.3209069347948194,
+        -0.32090693479481935
+      ],
+      "minimum_parameter_angle_sine": 0.6082287296523439,
+      "minimum_le_speed_mm": 424.6324217945583,
+      "minimum_te_speed_mm": 3874.1197170861465
+    },
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        -10,
+        0
+      ],
+      "minimum_chord_motion_dot": -0.4994259802455279,
+      "endpoint_chord_motion_dot": [
+        -0.4994259802455279,
+        0.6283900933954972
+      ],
+      "reversed_stations": 311,
+      "minimum_rotation_direction_dot": -0.4220221741529092,
+      "endpoint_rotation_direction_dot": [
+        0.47906486458174047,
+        -0.32090693479481935
+      ],
+      "minimum_parameter_angle_sine": 0.7631073480727539,
+      "minimum_le_speed_mm": 339.07038677624894,
+      "minimum_te_speed_mm": 3874.119716043291
+    },
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        10,
+        0
+      ],
+      "minimum_chord_motion_dot": -0.738260891538375,
+      "endpoint_chord_motion_dot": [
+        -0.738260891538375,
+        0.6283900933954972
+      ],
+      "reversed_stations": 515,
+      "minimum_rotation_direction_dot": -0.4431903227632763,
+      "endpoint_rotation_direction_dot": [
+        0.15299841018090196,
+        -0.32090693479481935
+      ],
+      "minimum_parameter_angle_sine": 0.5144576748162004,
+      "minimum_le_speed_mm": 536.3859944169287,
+      "minimum_te_speed_mm": 3742.6193026092333
+    },
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        0,
+        -10
+      ],
+      "minimum_chord_motion_dot": -0.6283900933954976,
+      "endpoint_chord_motion_dot": [
+        -0.6283900933954976,
+        0.7382608915383747
+      ],
+      "reversed_stations": 286,
+      "minimum_rotation_direction_dot": -0.3191462861649017,
+      "endpoint_rotation_direction_dot": [
+        0.3209069347948194,
+        -0.15299841018090202
+      ],
+      "minimum_parameter_angle_sine": 0.4939775753523773,
+      "minimum_le_speed_mm": 524.1680684208542,
+      "minimum_te_speed_mm": 3709.2788174489187
+    },
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        0,
+        10
+      ],
+      "minimum_chord_motion_dot": -0.6283900933954976,
+      "endpoint_chord_motion_dot": [
+        -0.6283900933954976,
+        0.4994259802455277
+      ],
+      "reversed_stations": 490,
+      "minimum_rotation_direction_dot": -0.5494453287251004,
+      "endpoint_rotation_direction_dot": [
+        0.3209069347948194,
+        -0.47906486458174036
+      ],
+      "minimum_parameter_angle_sine": 0.7625965374940753,
+      "minimum_le_speed_mm": 356.73131638226727,
+      "minimum_te_speed_mm": 3906.164706555169
+    },
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        -10,
+        10
+      ],
+      "minimum_chord_motion_dot": -0.4994259802455279,
+      "endpoint_chord_motion_dot": [
+        -0.4994259802455279,
+        0.4994259802455277
+      ],
+      "reversed_stations": 400,
+      "minimum_rotation_direction_dot": -0.5441480707088474,
+      "endpoint_rotation_direction_dot": [
+        0.47906486458174047,
+        -0.47906486458174036
+      ],
+      "minimum_parameter_angle_sine": 0.8820462921201541,
+      "minimum_le_speed_mm": 300.16343583405,
+      "minimum_te_speed_mm": 4028.3964299961285
+    },
+    {
+      "revision": "r3",
+      "trim_degrees": [
+        10,
+        -10
+      ],
+      "minimum_chord_motion_dot": -0.738260891538375,
+      "endpoint_chord_motion_dot": [
+        -0.738260891538375,
+        0.7382608915383747
+      ],
+      "reversed_stations": 400,
+      "minimum_rotation_direction_dot": -0.33583949948508096,
+      "endpoint_rotation_direction_dot": [
+        0.15299841018090196,
+        -0.15299841018090202
+      ],
+      "minimum_parameter_angle_sine": 0.4026497342627394,
+      "minimum_le_speed_mm": 641.4005874787473,
+      "minimum_te_speed_mm": 3709.2788185446684
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        0,
+        0
+      ],
+      "minimum_chord_motion_dot": 0.7183519028496297,
+      "endpoint_chord_motion_dot": [
+        0.9315590490408112,
+        0.9315590490408113
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.3840949148016956,
+      "endpoint_rotation_direction_dot": [
+        0.47662535510897497,
+        0.47662535510897514
+      ],
+      "minimum_parameter_angle_sine": 0.8573583755538564,
+      "minimum_le_speed_mm": 1561.3188966101513,
+      "minimum_te_speed_mm": 1709.2961947785332
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        -10,
+        0
+      ],
+      "minimum_chord_motion_dot": 0.7156067764788371,
+      "endpoint_chord_motion_dot": [
+        0.9174065738840707,
+        0.9315590490408113
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.31827169715387876,
+      "endpoint_rotation_direction_dot": [
+        0.31827169715387876,
+        0.47662535510897514
+      ],
+      "minimum_parameter_angle_sine": 0.8678546379448466,
+      "minimum_le_speed_mm": 1776.8282632422013,
+      "minimum_te_speed_mm": 1630.5961689461665
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        10,
+        0
+      ],
+      "minimum_chord_motion_dot": 0.7156067764788371,
+      "endpoint_chord_motion_dot": [
+        0.9174065738840707,
+        0.9315590490408113
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.3821126430304884,
+      "endpoint_rotation_direction_dot": [
+        0.6204969928331521,
+        0.47662535510897514
+      ],
+      "minimum_parameter_angle_sine": 0.8318975614258709,
+      "minimum_le_speed_mm": 1378.4127000255646,
+      "minimum_te_speed_mm": 1783.522397041644
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        0,
+        -10
+      ],
+      "minimum_chord_motion_dot": 0.7156067764788374,
+      "endpoint_chord_motion_dot": [
+        0.9315590490408112,
+        0.9174065738840705
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.38211264303048875,
+      "endpoint_rotation_direction_dot": [
+        0.47662535510897497,
+        0.6204969928331521
+      ],
+      "minimum_parameter_angle_sine": 0.8453312104373902,
+      "minimum_le_speed_mm": 1636.2212093482083,
+      "minimum_te_speed_mm": 1546.5510310828213
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        0,
+        10
+      ],
+      "minimum_chord_motion_dot": 0.7156067764788374,
+      "endpoint_chord_motion_dot": [
+        0.9315590490408112,
+        0.9174065738840708
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.318271697153879,
+      "endpoint_rotation_direction_dot": [
+        0.47662535510897497,
+        0.318271697153879
+      ],
+      "minimum_parameter_angle_sine": 0.8573574903514881,
+      "minimum_le_speed_mm": 1482.7226048400287,
+      "minimum_te_speed_mm": 1899.9410283921425
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        -10,
+        10
+      ],
+      "minimum_chord_motion_dot": 0.7183519028496297,
+      "endpoint_chord_motion_dot": [
+        0.9174065738840707,
+        0.9174065738840708
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.31827169715387876,
+      "endpoint_rotation_direction_dot": [
+        0.31827169715387876,
+        0.318271697153879
+      ],
+      "minimum_parameter_angle_sine": 0.8678538035683749,
+      "minimum_le_speed_mm": 1696.9273265945599,
+      "minimum_te_speed_mm": 1820.141625401839
+    },
+    {
+      "revision": "r4",
+      "trim_degrees": [
+        10,
+        -10
+      ],
+      "minimum_chord_motion_dot": 0.7183519028496297,
+      "endpoint_chord_motion_dot": [
+        0.9174065738840707,
+        0.9174065738840705
+      ],
+      "reversed_stations": 0,
+      "minimum_rotation_direction_dot": 0.38409491480169566,
+      "endpoint_rotation_direction_dot": [
+        0.6204969928331521,
+        0.6204969928331521
+      ],
+      "minimum_parameter_angle_sine": 0.8259217796763684,
+      "minimum_le_speed_mm": 1452.5445348651053,
+      "minimum_te_speed_mm": 1619.7974333494753
+    }
+  ]
+}

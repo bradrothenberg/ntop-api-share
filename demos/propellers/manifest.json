@@ -657,33 +657,33 @@
     },
     {
       "id": "marine_prop",
-      "title": "Fuller marine loop screw and aft cap",
+      "title": "Marine screw with flush aft shoulder and continuous leading edge",
       "group": "marine",
       "recipe": "inputs/marine_prop.json",
-      "recipe_sha256": "056f54f149edeb38fee07cbd795e85452d5ffa070c82d0415a14654b8130d723",
-      "source_notebook_sha256": "d3c3f61a2a358a64146283e93ef5f01be54382d6b0c624d40e1282fb793467da",
-      "source_notebook_bytes": 57833064,
-      "variables": 147,
+      "recipe_sha256": "d18cace864362fa01cb184806d90531a642d6a6070738ca76767382f3980bb2e",
+      "source_notebook_sha256": "0059dbc98f27380ad798654af29242df71b8434b4c5957a762963b5d1077d948",
+      "source_notebook_bytes": 119165549,
+      "variables": 291,
       "source_file": "marine-prop/marine-prop.ntop",
-      "evidence_scope": "Recorded native source; saved graph extracted offline",
+      "evidence_scope": "Recorded native geometry; public saved-graph replay is prepared offline",
       "recorded_geometry": {
-        "triangles": 504484,
-        "vertices": 252108,
+        "triangles": 818332,
+        "vertices": 409160,
         "watertight": true,
         "components": 1,
         "winding_consistent": true,
-        "swept_diameter_mm": 3044.671362644787,
-        "volume_mm3": 1119818004.242376,
+        "swept_diameter_mm": 3046.5854848915374,
+        "volume_mm3": 1641756527.5914192,
         "native_sweep_count": 1,
-        "stl_sha256": "00d4bba9eadef7399a2cee308d5bbf449237f73339bce3c4b77bcab01f8eab87"
+        "stl_sha256": "1d3ec1ece723d8ef67f8dbeed9bfe06c03e32572426f53f1799780b1e161c324"
       },
-      "profile": "Smooth NACA 66-derived CST section; 14% thickness, 2% camber",
+      "profile": "NACA 66-derived CST section; 14% thickness, 2% camber",
       "natural_tips": true,
       "image": "reports/assets/marine_prop_iso.png",
-      "image_sha256": "7acb95eccbeee692d2cdde3e736eedbc6bc2960baa6482611992c5c767ed7714",
+      "image_sha256": "505d3a0ee54439f26af63f2093881d5897da61e061c91087a9faac88561246f9",
       "measurements": "evidence/marine_prop_validation.json",
-      "design": "evidence/marine_prop_marine-prop_design.json",
-      "description": "Three continuous two-rail return loops, broad roots, and a larger hollow barrel. Eight M24 screws retain a separate service cap. The internally splined cartridge and axial propeller retention still require a selected drive shaft. No marine performance or strength qualification exists."
+      "design": "evidence/marine_prop_marine-prop-r5_design.json",
+      "description": "A native annular finishing cut removes the root-blend bump from the flat aft cap seat and cylindrical spigot. Three native toroidal return loops preserve physical leading-edge identity through the turn. Independent forward and aft root-twist controls remain editable. A separate tangent-ogive cover has recessed fasteners. A custom 24-tooth cartridge, outer drive keys, matching shaft and axial retainer complete the nominal mount. No production gearbox fit or marine performance is qualified."
     }
   ]
 }

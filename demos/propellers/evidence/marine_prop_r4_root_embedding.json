@@ -1,0 +1,38 @@
+[
+  {
+    "root": 0,
+    "trim_degrees": -10,
+    "axial_margin_mm": 14.388090763303694,
+    "radial_margin_mm": 51.521024867542906
+  },
+  {
+    "root": 0,
+    "trim_degrees": 0,
+    "axial_margin_mm": 31.04733642541646,
+    "radial_margin_mm": 50.68721814334776
+  },
+  {
+    "root": 0,
+    "trim_degrees": 10,
+    "axial_margin_mm": 55.57730773962351,
+    "radial_margin_mm": 48.18545908322602
+  },
+  {
+    "root": -1,
+    "trim_degrees": -10,
+    "axial_margin_mm": 56.35752163416532,
+    "radial_margin_mm": 48.185459083225965
+  },
+  {
+    "root": -1,
+    "trim_degrees": 0,
+    "axial_margin_mm": 31.489777472495007,
+    "radial_margin_mm": 50.68721814334759
+  },
+  {
+    "root": -1,
+    "trim_degrees": 10,
+    "axial_margin_mm": 14.409120418117482,
+    "radial_margin_mm": 51.52102486754279
+  }
+]

@@ -1,0 +1,108 @@
+{
+ "variables": 200,
+ "functions": [
+  "abs<real_field>",
+  "add<real,real>",
+  "add<real_field,real_field>",
+  "clamp<real_field,real_field,real_field>",
+  "core.list<real>",
+  "core.list<real_field>",
+  "create_bounding_box<point,point>",
+  "divide<real_field,real_field>",
+  "evaluate_field<real_field,point>",
+  "max<list<real_field>>",
+  "max<real_field,real_field>",
+  "min<list<real>>",
+  "min<list<real_field>>",
+  "min<real_field,real_field>",
+  "multiply<real,real>",
+  "multiply<real_field,real_field>",
+  "plane_from_normal<point,vector>[1.1.0]",
+  "set_bounding_box<implicit,bounding_box>",
+  "sqrt<real>",
+  "sqrt<real_field>",
+  "subtract<real_field,real_field>"
+ ],
+ "checks": {
+  "CHECK Hull, amidships inside": [
+   88.0,
+   0.0,
+   8.0
+  ],
+  "CHECK Hull, at the waterline side amidships": [
+   104.0,
+   10.8,
+   6.8
+  ],
+  "CHECK Hull, ahead of the stem": [
+   -14.0,
+   0.0,
+   12.6
+  ],
+  "CHECK Hull, below the keel aft": [
+   150.0,
+   0.0,
+   3.0
+  ],
+  "CHECK Deckhouse, inside the bridge tier": [
+   55.0,
+   0.0,
+   23.0
+  ],
+  "CHECK Mast, inside": [
+   58.0,
+   0.0,
+   35.0
+  ]
+ },
+ "controls": [
+  "Aft stack top height [m]",
+  "Beam factor",
+  "Depth factor",
+  "Flat keel width [m]",
+  "Forward stack top height [m]",
+  "Keel height at x = 102 m [m]",
+  "Keel height at x = 116 m [m]",
+  "Keel height at x = 132 m [m]",
+  "Keel height at x = 148 m [m]",
+  "Keel height at x = 163 m [m]",
+  "Keel height at x = 177 m [m]",
+  "Knuckle half breadth 110 m aft of the stem [m]",
+  "Knuckle half breadth 130 m aft of the stem [m]",
+  "Knuckle half breadth 150 m aft of the stem [m]",
+  "Knuckle half breadth 166 m aft of the stem [m]",
+  "Knuckle half breadth 178 m aft of the stem [m]",
+  "Knuckle half breadth 20 m aft of the stem [m]",
+  "Knuckle half breadth 36 m aft of the stem [m]",
+  "Knuckle half breadth 54 m aft of the stem [m]",
+  "Knuckle half breadth 74 m aft of the stem [m]",
+  "Knuckle half breadth 8 m aft of the stem [m]",
+  "Knuckle half breadth 94 m aft of the stem [m]",
+  "Length factor",
+  "Mast top height [m]",
+  "Mast wall lean [tan]",
+  "Side lean above the knuckle [tan]",
+  "Stack wall lean [tan]",
+  "Transom rake [tan]",
+  "Waterline half breadth 104 m aft of the stem [m]",
+  "Waterline half breadth 124 m aft of the stem [m]",
+  "Waterline half breadth 144 m aft of the stem [m]",
+  "Waterline half breadth 162 m aft of the stem [m]",
+  "Waterline half breadth 177 m aft of the stem [m]",
+  "Waterline half breadth 22 m aft of the stem [m]",
+  "Waterline half breadth 40 m aft of the stem [m]",
+  "Waterline half breadth 58 m aft of the stem [m]",
+  "Waterline half breadth 76 m aft of the stem [m]",
+  "Waterline half breadth 9 m aft of the stem [m]",
+  "Waterline half breadth 92 m aft of the stem [m]"
+ ],
+ "parts": [
+  "Hull above the waterline",
+  "Hull below the waterline",
+  "Deckhouse",
+  "Stack bodies",
+  "Mast body",
+  "Whole hull"
+ ],
+ "graph_nodes": 2745
+}

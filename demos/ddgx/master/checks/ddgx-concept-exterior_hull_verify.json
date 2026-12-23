@@ -1,0 +1,39 @@
+{
+ "model": "ddgx",
+ "body": "Whole hull",
+ "inputs": {},
+ "box": [
+  [
+   -16.0,
+   -13.5,
+   -0.5
+  ],
+  [
+   180.0,
+   13.5,
+   16.0
+  ]
+ ],
+ "triangles": 15709516,
+ "vertices": 7854760,
+ "tolerance_m": 0.08,
+ "python_field_at_ntop_vertices": {
+  "mean_abs_m": 8.380482211508265e-06,
+  "p99_abs_m": 9.797389300540575e-05,
+  "max_abs_m": 0.0006882693782337412
+ },
+ "mesh_bounds_min": [
+  -13.0029,
+  -11.9054,
+  -0.0457
+ ],
+ "mesh_bounds_max": [
+  177.092,
+  11.9053,
+  14.9504
+ ],
+ "ntopcl_exit": 0,
+ "ntopcl_seconds": 560,
+ "stl_bytes": 785475884,
+ "when": "2026-12-21 08:34"
+}

@@ -1,0 +1,56 @@
+{
+  "revision": "ogive-stretched-spline",
+  "dimensions_status": "Authored nominal concept dimensions; no production shaft compatibility or load rating",
+  "barrel_outer_radius_mm": 457.2,
+  "barrel_half_length_mm": 1036.3200000000002,
+  "ogive_length_mm": 850.0,
+  "ogive_base_radius_mm": 457.2,
+  "ogive_circle_radius_mm": 1018.7356080489939,
+  "ogive_normal_wall_mm": 20.0,
+  "ogive_tip_z_mm": 1886.3200000000002,
+  "ogive_base_tangent_slope": 0,
+  "cover_skirt_length_mm": 60,
+  "spigot_outer_radius_mm": 434.2,
+  "skirt_radial_clearance_mm": 3,
+  "cover_fasteners": {
+    "count": 8,
+    "designation": "M16 nominal radial countersunk screw envelope, 10 mm hex socket",
+    "head_diameter_mm": 32,
+    "head_center_recess_mm": 2,
+    "shank_engagement_mm": 47,
+    "note": "Nominal thread envelopes, no thread helices; cover screws carry cover loads only."
+  },
+  "spline": {
+    "tooth_count": 24,
+    "pressure_angle_deg": 30,
+    "module_mm": 12,
+    "pitch_diameter_mm": 288,
+    "shaft_major_diameter_mm": 300,
+    "shaft_minor_diameter_mm": 264,
+    "radial_clearance_mm": 0.5,
+    "extra_cavity_half_angle_rad": 0.003,
+    "engagement_length_mm": 600.0,
+    "cartridge_outer_diameter_mm": 485.68,
+    "outer_keys": 4,
+    "key_width_mm": 50,
+    "pocket_width_mm": 52,
+    "profile": "Sampled analytical involute flanks with authored truncated addendum; custom spline, not an ISO or DIN fit designation."
+  },
+  "retention": {
+    "thread": "M240 nominal envelope, thread profile and pitch not released",
+    "washer": "600 OD x 242 ID x 40 mm",
+    "nut_across_flats_mm": 340,
+    "nut_height_mm": 120,
+    "lock_bolt_diameter_mm": 10,
+    "load_path": "Shaft shoulder -> cartridge forward flange -> barrel and cartridge -> thrust washer -> retaining nut. Outer keys transfer cartridge torque into barrel. A transverse bolt engages nut castellations."
+  },
+  "sources": [
+    "https://www.nasa.gov/wp-content/uploads/2016/02/sl_video_instruction_book.pdf",
+    "https://khkgears.net/gear-knowledge/gear-technical-reference/calculation-gear-dimensions/",
+    "https://www.solas.com/proimages/download/RBX_203.pdf"
+  ],
+  "limits": [
+    "Load capacity, fatigue, balance, corrosion, sealing, fastener grade and preload remain unverified.",
+    "A vessel shaft drawing must replace this custom reference pair before manufacturing."
+  ]
+}
