@@ -1,5 +1,15 @@
 # Marine loop screw and separate aft cap
 
+## Later revision: Marine R5 (noted 23 December 2026)
+
+Revision R5 is later than the study recorded below. It keeps the physical leading-edge identity through the complete return loop, adds independent forward and aft root twist trims, finishes the aft seating shoulder with a cut after the blade and barrel blend, and has a separate ogive cover and a custom splined drive cartridge.
+
+The R5 native notebook is about 119 MB, which is too large for this repository. Download it from the [community package](https://github.com/nTopology/Utilities-community/tree/main/packages/bradrothenberg/marine-return-loop-propeller-r5). Its recorded native build is 6.1.0-rc 42926. Its saved-graph orientation check covers seven trim cases with 121 stations each. The drive is a custom nominal interface. Marine performance and production fit are not qualified by these geometry checks.
+
+The `marine_prop` recipe, evidence and report in this demo still describe the earlier revision.
+
+## Earlier revision
+
 This is a recorded native geometry study for a nominal 3.048 m screw. It is not a released vessel or gearbox interface.
 
 Three identical loops use one uninterrupted native Sweep along Two Rails, repeated at 120 degrees. Smooth cubic guides control chord and section rotation. The closed spline profile is a NACA 66-derived CST section with 14% thickness and 2% camber. The outer return has no joined sweep ends or radial clipping.

@@ -8,6 +8,8 @@ A normalized public-concept exterior with a native hull loft, superstructure, an
 
 - [DDGX_Concept.ntop](models/DDGX_Concept.ntop)
 
+- [DDGX_Construction_Controls.ntop](models/DDGX_Construction_Controls.ntop): the later construction master, added on 23 December 2026 from the community package. It has independent hull and bridge controls, and the uptake and other attachments sit on their intended supports. Recorded native build 6.0.0-rc 42594. The recorded checks contain 465 attachment and support samples across ten versions. They do not establish joint strength or production readiness. The builder in scripts/ reconstructs the concept exterior, not this notebook.
+
 Use prepared working copies under `.local/models/ddgx/` when a notebook has export paths.
 
 ## Rebuild
