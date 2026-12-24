@@ -20,12 +20,16 @@ from html import escape as esc
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mbd_callout as callout
+import ntop_logo
 W = 1480.0                 # sheet width
 M = 24.0                   # sheet margin
 F = 13.0                   # callout font size
 FN = 11.5                  # note font size
 PAD = 8.0                  # clear distance between a callout text and a leader or another text
 VGAP = 6.0                 # clear distance between two steps
+LOGO_H = 20.0              # nTop logo in the title block: its height, and the height of its row
+LOGO_ROW = 36.0
+TB_H = 176.0 + LOGO_ROW    # title block height
 FONT = "'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
 
 SYM = {
@@ -489,7 +493,7 @@ class Sheet:
             g.append(co_group(c, inner, lw, 1.6 * FN, M + 4 + col * col_w, fy + 30 + row * 1.72 * FN))
         notes_h = 30 + rows_n * 1.72 * FN + 4
         g.append(self.title_block(W - M - tb_w, fy, tb_w))
-        H = fy + max(notes_h, 176.0) + M
+        H = fy + max(notes_h, TB_H) + M
         head = (f'{self.p["pid"]}  {self.p["name"].upper()}  ·  SECTION ON THE PLANE y = 0'
                 + ("  ·  END VIEW ALONG THE AXIS" if self.o["end"] else "") + f'  ·  FRAME: {self.p["frame"]}')
         g.insert(0, T(M + 2, M + 10, head, 10.0, "hd"))
@@ -524,7 +528,12 @@ class Sheet:
                 ("MATERIAL", p["material"], "", 12.0),
                 ("DATUMS", datums, "", 12.0),
                 ("STANDARDS", p.get("standards", "ASME Y14.5-2018  ·  DMSC MBC 1.0") + "  ·  " + p.get("units", "mm"), "", 12.0)]
-        out, yy = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="176" class="tb"/>'], y
+        out, yy = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{TB_H:.0f}" class="tb"/>'], y
+        # the nTop logo has its own row at the top of the title block
+        out.append(f'<path d="M{x:.1f} {yy + LOGO_ROW:.1f}h{w:.1f}" class="tbl"/>')
+        out.append(ntop_logo.svg(x + 10, yy + (LOGO_ROW - LOGO_H) / 2, LOGO_H))
+        out.append(T(x + w - 8, yy + LOGO_ROW / 2, "MODEL-BASED DEFINITION", 8.5, "hd", "end"))
+        yy += LOGO_ROW
         for label, value, right, fs in rows:
             h = 30.0 if fs > 13 else 24.0
             out.append(f'<path d="M{x:.1f} {yy + h:.1f}h{w:.1f}" class="tbl"/>')

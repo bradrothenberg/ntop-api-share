@@ -23,7 +23,8 @@ Each rule below removes one of those faults. When a rule seems fussy, that is wh
   verification plan, and the result of the check on the model.
 - `out/outlines/<slug>.json`: the section outline, the visible edges behind the cut, the end view.
 - `out/drawings/<slug>.svg` (and `.png`): the sheet. Geometry in black, the definition in colour by criticality
-  (orange critical, blue major, grey the rest), a title block with the revision, notes under the view.
+  (orange critical, blue major, grey the rest), a title block with the nTop logo
+  and the revision, notes under the view.
 - `definitions/<part number>.rev<letter>.mbd.json`: the stored definition. Tags and UUIDs are read back from it, so
   they stay the same every time the model is rebuilt.
 
@@ -31,7 +32,7 @@ The SVG carries `data-tag` on each callout and leader, so a page can link a call
 
 ## Workflow
 
-Use a Python that has numpy and scipy (the ORCA Python has both). Put `scripts/` on `sys.path`, or copy the four
+Use a Python that has numpy and scipy (the ORCA Python has both). Put `scripts/` on `sys.path`, or copy the
 modules beside your own code if the project should stand alone.
 
 1. **Get a field for each part.** A callable `f(points)` that takes an (n, 3) array and returns n values, negative in
@@ -88,6 +89,14 @@ callout still has a requirement. Without it most of the model is undefined, whic
 (`>CR:Z>`, `>MJ:F>`) only where a failure has that consequence, and link the critical ones to a requirement. A sheet
 where everything is critical tells the reader nothing.
 
+**Every drawing carries the nTop logo.** `mbd_drawing.py` puts it at the top left of the title block, so there is nothing
+to add for a sheet made here. For an engineering drawing made another way (a PDF canvas, a matplotlib figure, a CAD
+template), take the same logo from `scripts/ntop_logo.py`: `svg()` for SVG, `on_canvas()` for a reportlab canvas,
+`segments()` for anything else. Put it once per sheet, in the title block, black on white. The outlines in
+`assets/ntop-logo-black.svg` are the official ones. Never redraw, recolour, stretch or crop the logo, and never set
+the name in a font instead. Keep a quarter of its height clear on every side. Leave it off only when the user says so,
+for example for a sheet that goes into another company's drawing format.
+
 **Leave a thread out of the edge lines.** A modelled thread seen in a view gives hundreds of short lines. Put its
 axial range in `Part.skip_edges` and let the thread callout carry it. A thread modelled as a plain cylinder is drawn
 as a plain cylinder: the sheet has no conventional thread symbol. Give it a `thread(...)` callout and a note with
@@ -122,6 +131,7 @@ Open the PNG of every sheet and look for these, in this order:
 - Each length has its two extension lines on the faces it is measured between.
 - Every datum letter used in a feature control frame is defined on some feature of the same part.
 - Every tolerance on a cone has its gauge point.
+- The nTop logo is in the title block, whole, undistorted and clear of the lines and texts around it.
 - The title block has the right part number, revision, material and datums.
 - Nothing overlaps. If the run stops with "the callouts do not fit on the sheet", shorten the words after the values,
   move callouts to the other side, or stack more of them. If it stops with "the note is too long", split the note.
@@ -171,6 +181,7 @@ the store while drawing the extra views another way.
 - `scripts/mbd_geom.py`: `Meter` (measuring), `section`, `end_view`, `visible_edges`, `tidy_edges`, `volume`.
 - `scripts/mbd_callout.py`: annotation text to drawing segments; `catalog()` lists every word it knows.
 - `scripts/mbd_drawing.py`: the sheet. `draw(part, out_dir)` gives the SVG for a page; `CSS` is its style.
+- `scripts/ntop_logo.py`, `assets/ntop-logo-black.svg`: the nTop logo, for these sheets and for drawings made another way.
 - `scripts/mbd_shots.py`: PNG of each sheet with headless Chrome or Edge.
 - `examples/flanged_bushing.py`: a complete worked part with a numpy field.
 - `references/writing-specs.md`: annotation words, anchors, measuring, criticality and verification notation.
